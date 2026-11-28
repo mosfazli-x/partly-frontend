@@ -51,6 +51,13 @@ export function formatToman(value: unknown) {
   return `${formatPriceUnit(value)} ${PRICE_UNIT}`
 }
 
+// Full toman amount, e.g. 2465000 -> ۲,۴۶۵,۰۰۰. Used where the storefront
+// shows a large price with a small "تومان" unit next to it.
+export function formatTomanFull(value: unknown) {
+  const amount = Number(value || 0)
+  return Number.isFinite(amount) ? Math.round(amount).toLocaleString('fa-IR') : '۰'
+}
+
 // Whole-percent discount between the original price and the current price, or 0 when there is no discount.
 export function discountPercent(compareAt: unknown, price: unknown) {
   const original = Number(compareAt)

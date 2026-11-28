@@ -15,7 +15,14 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'fa', dir: 'rtl' },
       title: 'پارتلی — قطعه‌ای که دقیقاً می‌خورد',
-      meta: [{ name: 'description', content: 'فروشگاه تخصصی قطعات یدکی خودرو و موتورسیکلت با تطبیق دقیق خودرو.' }],
+      meta: [
+        { name: 'description', content: 'فروشگاه تخصصی قطعات یدکی خودرو و موتورسیکلت با تطبیق دقیق خودرو.' },
+        { name: 'theme-color', content: '#0B7A75' },
+      ],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/favicon.svg' },
+      ],
     },
   },
 })

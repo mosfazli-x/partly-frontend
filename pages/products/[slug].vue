@@ -1,175 +1,317 @@
 <script setup lang="ts">
-const route=useRoute(), {api,add,message}=useMarketplace()
-const {data:product,error,refresh}=await useAsyncData(`product-${route.params.slug}`,()=>api(`/api/products/${encodeURIComponent(String(route.params.slug))}`))
-const {data:related}=await useAsyncData(`related-${route.params.slug}`,()=>api(`/api/products/${encodeURIComponent(String(route.params.slug))}/related`).catch(()=>({related:[],sameVehicle:[]})))
-const relatedProducts=computed(()=>((related.value as any)?.related ?? []) as any[])
-const sameVehicleProducts=computed(()=>((related.value as any)?.sameVehicle ?? []) as any[])
-const discount=computed(()=>discountPercent((product.value as any)?.compareAt,(product.value as any)?.price))
-const added=ref(false)
-const shareState=ref('')
-const activeIndex=ref(0)
-const gallery=computed(() => (product.value as { images?: { id: string; url: string }[] } | null)?.images ?? [])
-const activeImage=computed(() => { const g=gallery.value; const i=Math.max(0,Math.min(activeIndex.value,g.length-1)); return g[i]?.url ?? (product.value as { image?: string } | null)?.image ?? '' })
-const failedImages=ref<string[]>([])
-const isVideoUrl=(url:string)=>/\.(?:mp4|webm|ogv|mov|m4v|avi|mpeg|mpg|3gp|mkv)(?:[?#]|$)/i.test(url)
-function imageFailed(url:string) { if (!failedImages.value.includes(url)) failedImages.value.push(url) }
-function addRelated(item:any) { add(item); added.value=true }
-function addCurrent() { if (product.value) add(product.value); added.value=true }
+const route = useRoute()
+const { api, add, message } = useMarketplace()
+const { vehicle, label: vehicleLabel } = useVehicle()
+
+const slug = computed(() => encodeURIComponent(String(route.params.slug)))
+const { data: product, error, refresh } = await useAsyncData(`product-${route.params.slug}`, () => api<any>(`/api/products/${slug.value}`))
+const { data: related } = await useAsyncData(`related-${route.params.slug}`, () => api<any>(`/api/products/${slug.value}/related`).catch(() => ({ related: [], sameVehicle: [] })))
+
+const relatedProducts = computed(() => (related.value?.related ?? []) as any[])
+const sameVehicleProducts = computed(() => (related.value?.sameVehicle ?? []) as any[])
+const discount = computed(() => discountPercent(product.value?.compareAt, product.value?.price))
+const gallery = computed(() => (product.value?.images ?? []) as { id: string; url: string }[])
+const activeIndex = ref(0)
+const failedImages = ref<string[]>([])
+const activeImage = computed(() => {
+  const list = gallery.value
+  const index = Math.max(0, Math.min(activeIndex.value, list.length - 1))
+  return list[index]?.url ?? product.value?.image ?? ''
+})
+const isVideoUrl = (url: string) => /\.(?:mp4|webm|ogv|mov|m4v|avi|mpeg|mpg|3gp|mkv)(?:[?#]|$)/i.test(url || '')
+function imageFailed(url: string) { if (url && !failedImages.value.includes(url)) failedImages.value.push(url) }
+
+const quantity = ref(1)
+const added = ref(false)
+const shareState = ref('')
+const tab = ref<'intro' | 'specs' | 'fitment'>('intro')
+const inStock = computed(() => Number(product.value?.stock) > 0)
+const lowStock = computed(() => inStock.value && Number(product.value?.stock) <= 3)
+
+function addCurrent() {
+  if (!product.value || !inStock.value) return
+  for (let i = 0; i < quantity.value; i++) add(product.value)
+  added.value = true
+  setTimeout(() => (added.value = false), 2600)
+}
+function addRelated(item: any) { add(item) }
 async function share() {
   if (!import.meta.client || !product.value) return
-  const url=window.location.href
+  const url = window.location.href
   try {
     if (navigator.share) { await navigator.share({ title: product.value.name, url }); return }
     await navigator.clipboard.writeText(url)
-    shareState.value='نشانی کالا کپی شد.'
-  } catch { shareState.value='' }
+    shareState.value = 'نشانی کالا کپی شد.'
+    setTimeout(() => (shareState.value = ''), 2400)
+  } catch { shareState.value = '' }
 }
-useHead({title:()=>product.value?`${product.value.name} | پارتلی`:'کالا | پارتلی'})
+
+const facts = computed(() => {
+  const item = product.value
+  if (!item) return []
+  return [
+    { label: 'کد کالا', value: item.sku },
+    { label: 'برند', value: item.brand },
+    { label: 'دسته‌بندی', value: item.category?.name },
+    item.packaging ? { label: 'بسته‌بندی', value: packagingLabel(item.packaging) } : null,
+    item.quantityPerPackage ? { label: 'تعداد در بسته', value: `${Number(item.quantityPerPackage).toLocaleString('fa-IR')} عدد` } : null,
+    item.vendor?.shopName ? { label: 'فروشنده', value: item.vendor.shopName } : { label: 'فروشنده', value: 'فروشگاه پارتلی' },
+  ].filter(Boolean) as { label: string; value: string }[]
+})
+
+useHead(() => ({
+  title: product.value ? `${product.value.name} | پارتلی` : 'کالا | پارتلی',
+  meta: product.value
+    ? [{ name: 'description', content: String(product.value.description || product.value.name).slice(0, 160) }]
+    : [],
+}))
 </script>
 
 <template>
-  <section class="shell product-page" dir="rtl">
-    <nav class="breadcrumb" aria-label="مسیر صفحه">
-      <NuxtLink to="/">خانه</NuxtLink><span aria-hidden="true">/</span>
-      <NuxtLink to="/brands">خرید قطعات</NuxtLink>
-      <template v-if="product?.category"><span aria-hidden="true">/</span><NuxtLink :to="{ path: '/brands', query: { category: product.category.slug } }">{{product.category.name}}</NuxtLink></template>
-      <span aria-hidden="true">/</span><span aria-current="page">{{product?.name || 'جزئیات کالا'}}</span>
-    </nav>
-    <div v-if="error" class="market-error" role="alert">{{message(error)}} <button type="button" class="retry" @click="refresh()">تلاش دوباره</button></div>
+  <div class="mx-auto max-w-shell px-4 pb-24 pt-3 sm:px-6 lg:pb-10 lg:pt-5">
+    <div v-if="error" class="alert-error mb-4" role="alert">
+      {{ message(error) }}
+      <button type="button" class="ms-2 font-black underline" @click="refresh()">تلاش دوباره</button>
+    </div>
+
     <template v-else-if="product">
-      <div class="product-layout">
-        <div class="gallery">
-          <div id="product-image" class="image-stage">
-            <video v-if="activeImage && isVideoUrl(activeImage)" :key="activeImage" :src="activeImage" controls playsinline :aria-label="product.name" />
-            <img v-else-if="activeImage && !failedImages.includes(activeImage)" :key="activeImage" :src="activeImage" :alt="product.name" @error="imageFailed(activeImage)">
-            <p v-else class="image-placeholder" role="status">تصویر کالا در دسترس نیست</p>
+      <nav class="mb-2 flex flex-wrap items-center gap-1 text-[11.5px] font-semibold text-ui-muted" aria-label="مسیر صفحه">
+        <NuxtLink to="/" class="hover:text-ui-teal-deep">خانه</NuxtLink>
+        <span class="text-ui-subtle">/</span>
+        <NuxtLink to="/brands" class="hover:text-ui-teal-deep">فروشگاه</NuxtLink>
+        <template v-if="product.category">
+          <span class="text-ui-subtle">/</span>
+          <NuxtLink :to="{ path: '/brands', query: { category: product.category.slug } }" class="hover:text-ui-teal-deep">{{ product.category.name }}</NuxtLink>
+        </template>
+        <span class="text-ui-subtle">/</span>
+        <span class="clamp-1 text-ui-ink">{{ product.name }}</span>
+      </nav>
+
+      <div class="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_356px] xl:grid-cols-[minmax(0,470px)_minmax(0,1fr)_344px]">
+        <!-- gallery -->
+        <div class="lg:col-start-1 lg:row-start-1 xl:col-start-1 xl:row-start-1">
+          <div class="relative overflow-hidden rounded-[22px] border border-ui-line bg-white">
+            <div class="flex aspect-square max-h-[520px] w-full items-center justify-center p-4 sm:p-7">
+              <video v-if="activeImage && isVideoUrl(activeImage)" :key="activeImage" :src="activeImage" controls playsinline class="h-full w-full object-contain" :aria-label="product.name" />
+              <img
+                v-else-if="activeImage && !failedImages.includes(activeImage)"
+                :key="activeImage"
+                :src="activeImage"
+                :alt="product.name"
+                class="h-full w-full object-contain"
+                @error="imageFailed(activeImage)"
+              >
+              <div v-else class="grid place-items-center gap-2 text-ui-subtle">
+                <UiIcon name="package" :size="56" :stroke="1.2" />
+                <span class="text-[12px] font-semibold">تصویر کالا در دسترس نیست</span>
+              </div>
+            </div>
+
+            <span v-if="discount" class="absolute end-3 top-3 rounded-full bg-ui-orange px-3 py-1 text-[12px] font-black text-white shadow-[0_8px_18px_-8px_rgba(242,106,27,.95)]">
+              {{ discount.toLocaleString('fa-IR') }}٪ تخفیف
+            </span>
+
+            <div class="absolute start-3 top-3 flex flex-col gap-1.5">
+              <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-ui-line bg-white/95 text-ui-ink transition-colors hover:border-ui-teal hover:text-ui-teal-deep" aria-label="افزودن به علاقه‌مندی‌ها" @click="share">
+                <UiIcon name="heart" :size="17" />
+              </button>
+              <button type="button" class="grid h-9 w-9 place-items-center rounded-full border border-ui-line bg-white/95 text-ui-ink transition-colors hover:border-ui-teal hover:text-ui-teal-deep" aria-label="کپی نشانی کالا" @click="share">
+                <UiIcon name="compare" :size="17" />
+              </button>
+            </div>
           </div>
-          <div v-if="gallery.length>1" class="thumbnails" role="group" aria-label="انتخاب تصویر کالا">
-            <button v-for="(im,i) in gallery" :key="im.id" type="button" class="thumbnail" :class="{selected:activeIndex===i}" :aria-label="`نمایش رسانه ${i+1} از ${gallery.length}: ${product.name}`" :aria-pressed="activeIndex===i" aria-controls="product-image" @click="activeIndex=i">
-              <video v-if="im.url && isVideoUrl(im.url)" :src="im.url" muted playsinline preload="metadata" />
-              <img v-else-if="im.url && !failedImages.includes(im.url)" :src="im.url" alt="" loading="lazy" @error="imageFailed(im.url)">
-              <span v-else class="thumbnail-placeholder">تصویر {{i+1}}</span>
-              <span v-if="im.url && isVideoUrl(im.url)" class="media-badge" aria-hidden="true">▶</span>
+
+          <p v-if="shareState" class="alert-info mt-2 py-2 text-center" role="status">{{ shareState }}</p>
+
+          <div v-if="gallery.length > 1" class="mt-2.5 flex flex-wrap gap-2" role="group" aria-label="انتخاب تصویر کالا">
+            <button
+              v-for="(image, index) in gallery"
+              :key="image.id"
+              type="button"
+              class="relative h-16 w-16 overflow-hidden rounded-xl border bg-white p-1 transition-colors"
+              :class="activeIndex === index ? 'border-ui-teal ring-1 ring-ui-teal' : 'border-ui-line hover:border-ui-subtle'"
+              :aria-label="`نمایش رسانه ${(index + 1).toLocaleString('fa-IR')} از ${gallery.length.toLocaleString('fa-IR')}`"
+              :aria-pressed="activeIndex === index"
+              @click="activeIndex = index"
+            >
+              <video v-if="isVideoUrl(image.url)" :src="image.url" muted playsinline preload="metadata" class="h-full w-full object-contain" />
+              <img v-else :src="image.url" alt="" loading="lazy" class="h-full w-full object-contain" @error="imageFailed(image.url)">
             </button>
           </div>
         </div>
-        <div class="product-details">
-          <p class="market-eyebrow">{{product.category?.name}}<span v-if="product.category?.name && product.brand"> / </span>{{product.brand}}</p>
-          <h1 class="market-title">{{product.name}}</h1>
-          <div class="meta-row">
-            <p class="sku">کد کالا: <bdi>{{product.sku}}</bdi></p>
-            <button type="button" class="share" @click="share">اشتراک‌گذاری</button>
-          </div>
-          <p v-if="shareState" class="share-note" role="status">{{shareState}}</p>
-          <p class="description">{{product.description}}</p>
-          <dl class="product-facts">
-            <div><dt>فروشنده</dt><dd>{{product.vendor?.shopName || 'فروشگاه پارتلی'}}</dd></div>
-            <div v-if="product.packaging"><dt>نوع بسته‌بندی</dt><dd>{{packagingLabel(product.packaging)}}</dd></div>
-            <div v-if="product.quantityPerPackage"><dt>تعداد در بسته</dt><dd>{{Number(product.quantityPerPackage).toLocaleString('fa-IR')}} عدد</dd></div>
-            <div v-if="product.packagePrice"><dt>قیمت بسته</dt><dd>{{formatPriceUnit(product.packagePrice)}} {{PRICE_UNIT}}</dd></div>
-            <div><dt>موجودی</dt><dd :class="{'in-stock':product.stock}">{{product.stock?`${product.stock} عدد موجود`:'ناموجود'}}</dd></div>
-          </dl>
-          <div class="purchase">
-            <div class="price-block">
-              <div class="price"><span>قیمت واحد</span><div class="price-values"><strong>{{formatPriceUnit(product.price)}}</strong><span class="price-unit">{{PRICE_UNIT}}</span><s v-if="discount" class="price-old">{{formatPriceUnit(product.compareAt)}} {{PRICE_UNIT}}</s><span v-if="discount" class="discount-pill">٪{{discount.toLocaleString('fa-IR')}} تخفیف</span></div></div>
-              <p class="price-words">{{priceInWords(product.price)}}</p>
-              <p v-if="product.stock > 0 && product.stock <= 3" class="scarcity">تنها {{product.stock.toLocaleString('fa-IR')}} عدد در انبار باقی مانده است.</p>
+
+        <!-- info -->
+        <div class="grid gap-3 lg:col-start-1 lg:row-start-2 xl:col-start-2 xl:row-start-1">
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <NuxtLink v-if="product.category" :to="{ path: '/brands', query: { category: product.category.slug } }" class="badge-teal h-6 px-2.5 text-[11px]">{{ product.category.name }}</NuxtLink>
+              <span v-if="product.brand" class="text-[11px] font-semibold text-ui-muted">سازنده قطعه: <b class="font-extrabold text-ui-ink">{{ product.brand }}</b></span>
             </div>
-            <button type="button" :disabled="!product.stock" class="market-primary" @click="addCurrent">{{product.stock?'افزودن به سبد خرید':'ناموجود'}}</button>
+            <h1 class="mt-2 text-[20px] font-black leading-9 text-ui-ink sm:text-[26px]">{{ product.name }}</h1>
+            <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] font-semibold text-ui-muted">
+              <span class="flex items-center gap-1"><UiIcon name="shield" :size="14" class="text-ui-green" /> ضمانت اصالت کالا</span>
+              <span v-if="inStock" class="flex items-center gap-1 text-ui-green"><UiIcon name="check" :size="14" :stroke="2.6" /> موجود در انبار</span>
+              <span v-else class="flex items-center gap-1 text-ui-coral"><UiIcon name="close" :size="14" /> ناموجود</span>
+              <NuxtLink v-if="vehicle" :to="{ path: '/brands', query: { makeId: vehicle.makeId, ...(vehicle.modelId ? { modelId: vehicle.modelId } : {}) } }" class="flex items-center gap-1 text-ui-teal-deep hover:underline">
+                <UiIcon name="car" :size="14" /> {{ vehicleLabel }}
+              </NuxtLink>
+            </div>
           </div>
-          <p v-if="added" class="market-success added" role="status">به سبد خرید اضافه شد. <NuxtLink to="/cart" class="retry">مشاهده سبد</NuxtLink></p>
-          <p class="purchase-note">پرداخت در محل · مبلغ نهایی در مرحله ثبت سفارش تأیید می‌شود.</p>
+
+          <!-- content tabs -->
+          <section class="rounded-[20px] border border-ui-line bg-white p-3.5 lg:p-4" aria-label="اطلاعات کالا">
+            <div class="flex items-center gap-1 overflow-x-auto border-b border-ui-hair pb-2.5 no-scrollbar">
+              <button type="button" class="tab shrink-0 whitespace-nowrap px-2.5 text-[12px]" :class="tab === 'intro' ? 'tab-active' : ''" :aria-selected="tab === 'intro'" @click="tab = 'intro'">معرفی کالا</button>
+              <button type="button" class="tab shrink-0 whitespace-nowrap px-2.5 text-[12px]" :class="tab === 'specs' ? 'tab-active' : ''" :aria-selected="tab === 'specs'" @click="tab = 'specs'">مشخصات فنی</button>
+              <button type="button" class="tab shrink-0 whitespace-nowrap px-2.5 text-[12px]" :class="tab === 'fitment' ? 'tab-active' : ''" :aria-selected="tab === 'fitment'" @click="tab = 'fitment'">
+                سازگاری با خودرو
+                <span class="badge-teal h-5">{{ (product.fitments?.length || 0).toLocaleString('fa-IR') }}</span>
+              </button>
+            </div>
+
+            <div v-if="tab === 'intro'" class="pt-4">
+              <h2 class="mb-2 text-[15px] font-black text-ui-ink">درباره {{ product.name }}</h2>
+              <p class="whitespace-pre-line text-[13px] leading-8 text-ui-muted">{{ product.description || 'توضیحاتی برای این کالا ثبت نشده است. برای دریافت اطلاعات بیشتر با پشتیبانی تماس بگیرید.' }}</p>
+
+              <div class="mt-3 grid gap-1.5">
+                <div v-for="fact in facts" :key="fact.label" class="flex items-center justify-between gap-2 rounded-xl bg-ui-bg px-3 py-2 text-[12px]">
+                  <span class="text-ui-muted">{{ fact.label }}</span>
+                  <b class="font-extrabold text-ui-ink">{{ fact.value }}</b>
+                </div>
+              </div>
+
+              <div v-if="product.packagePrice" class="mt-3 rounded-xl bg-ui-orange-wash px-3 py-2.5 text-[12px] font-bold text-ui-orange-text">
+                این کالا به‌صورت بسته‌ای هم عرضه می‌شود: {{ formatToman(product.packagePrice) }}
+              </div>
+            </div>
+
+            <div v-else-if="tab === 'specs'" class="pt-4">
+              <dl v-if="product.specifications?.length" class="grid">
+                <div v-for="spec in product.specifications" :key="spec.id" class="flex justify-between gap-3 border-b border-ui-hair py-2.5 text-[12.5px] last:border-0">
+                  <dt class="text-ui-muted">{{ spec.key || spec.name }}</dt>
+                  <dd class="font-bold text-ui-ink">{{ spec.value }}</dd>
+                </div>
+              </dl>
+              <p v-else class="py-6 text-center text-[13px] font-semibold text-ui-muted">مشخصات فنی برای این کالا ثبت نشده است.</p>
+            </div>
+
+            <div v-else class="pt-4">
+              <ul v-if="product.fitments?.length" class="grid gap-1.5">
+                <li v-for="fitment in product.fitments" :key="fitment.variantId" class="flex items-center gap-2.5 rounded-xl border border-ui-line px-3 py-2">
+                  <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-ui-teal-soft text-ui-teal-deep"><UiIcon name="car" :size="16" /></span>
+                  <span class="min-w-0">
+                    <span class="block truncate text-[12.5px] font-extrabold text-ui-ink">{{ fitment.variant.model.make.name }} / {{ fitment.variant.model.name }}</span>
+                    <span class="block truncate text-[11px] font-semibold text-ui-muted">{{ fitment.variant.name }}<template v-if="fitment.variant.years"> · {{ fitment.variant.years }}</template></span>
+                  </span>
+                </li>
+              </ul>
+              <p v-else class="py-6 text-center text-[13px] font-semibold text-ui-muted">
+                اطلاعات سازگاری ثبت نشده است. پیش از سفارش، تطبیق قطعه با خودروی خود را بررسی کنید.
+              </p>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- purchase box -->
+        <div class="grid gap-3 lg:col-start-2 lg:row-start-1 lg:row-span-2 xl:col-start-3 xl:row-start-1 xl:sticky xl:top-[168px]">
+          <section class="rounded-[20px] border border-ui-line bg-white p-3.5" aria-label="خرید کالا">
+            <div class="flex items-center gap-2.5 rounded-xl bg-ui-teal-wash px-3 py-2">
+              <span class="grid h-8 w-8 place-items-center rounded-full bg-ui-teal text-white"><UiIcon name="shield" :size="16" /></span>
+              <span class="min-w-0 flex-1 text-[12px] font-extrabold text-ui-teal-deep">فروشنده: {{ product.vendor?.shopName || 'پارتلی' }}</span>
+              <span class="shrink-0 text-[11px] font-bold text-ui-teal-deep">{{ inStock ? 'موجود در انبار' : 'ناموجود' }}</span>
+            </div>
+
+            <div class="mt-2.5 rounded-xl bg-ui-green-soft px-3 py-2.5">
+              <p class="flex items-center gap-1.5 text-[12px] font-extrabold text-ui-green">
+                <UiIcon name="truck" :size="16" />
+                ارسال این کالا با ما، رایگان!
+              </p>
+              <p class="mt-1 text-[10.5px] font-medium leading-5 text-ui-green/80">هزینه‌ای بابت ارسال در تهران و شهرستان‌های منتخب دریافت نمی‌شود.</p>
+            </div>
+
+            <div class="mt-3 flex items-end justify-between gap-2">
+              <div v-if="discount" class="flex items-center gap-1.5">
+                <span class="badge-orange h-[22px] px-2 text-[11.5px]">{{ discount.toLocaleString('fa-IR') }}٪</span>
+                <s class="price-old text-[12.5px]">{{ formatTomanFull(product.compareAt) }}</s>
+              </div>
+              <span v-else />
+              <p class="flex items-baseline gap-1 whitespace-nowrap">
+                <span class="text-[24px] font-black leading-none text-ui-ink">{{ formatTomanFull(product.price) }}</span>
+                <span class="text-[11.5px] font-semibold text-ui-muted">تومان</span>
+              </p>
+            </div>
+            <p class="mt-1 text-end text-[11px] font-medium text-ui-muted">{{ priceInWords(product.price) }}</p>
+            <p v-if="lowStock" class="mt-1 text-end text-[11px] font-bold text-ui-orange-text">تنها {{ Number(product.stock).toLocaleString('fa-IR') }} عدد در انبار باقی مانده است.</p>
+
+            <div class="mt-3 flex items-center gap-2">
+              <div class="flex h-12 shrink-0 items-center gap-1 rounded-xl border border-ui-line bg-white px-1.5">
+                <button type="button" class="grid h-9 w-9 place-items-center rounded-lg text-ui-ink transition-colors hover:bg-ui-bg disabled:opacity-40" :disabled="quantity <= 1" aria-label="کاهش تعداد" @click="quantity = Math.max(1, quantity - 1)">
+                  <UiIcon name="minus" :size="16" />
+                </button>
+                <span class="w-7 text-center text-[13px] font-black">{{ quantity.toLocaleString('fa-IR') }}</span>
+                <button type="button" class="grid h-9 w-9 place-items-center rounded-lg text-ui-ink transition-colors hover:bg-ui-bg disabled:opacity-40" :disabled="quantity >= Number(product.stock || 1)" aria-label="افزایش تعداد" @click="quantity = Math.min(Number(product.stock || 1), quantity + 1)">
+                  <UiIcon name="plus" :size="16" />
+                </button>
+              </div>
+              <button type="button" class="btn-teal h-12 flex-1 gap-2 text-[14px]" :disabled="!inStock" @click="addCurrent">
+                <UiIcon :name="added ? 'check' : 'cart'" :size="19" />
+                {{ added ? 'به سبد اضافه شد' : inStock ? 'افزودن به سبد خرید' : 'ناموجود' }}
+              </button>
+            </div>
+
+            <ul class="mt-3 grid gap-1.5 border-t border-ui-hair pt-2.5 text-[11.5px] font-semibold text-ui-muted">
+              <li class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-ui-teal" /> ضمانت اصالت کالا</li>
+              <li class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-ui-green" /> ارسال با پست، تیپاکس یا پیک</li>
+              <li class="flex items-center gap-1.5"><span class="h-1.5 w-1.5 rounded-full bg-ui-orange" /> امکان ثبت مرجوعی از حساب کاربری</li>
+            </ul>
+          </section>
+
+          <button type="button" class="flex items-center justify-between gap-2 rounded-2xl border border-ui-line bg-white px-3.5 py-2.5 text-[12.5px] font-extrabold text-ui-ink transition-colors hover:border-ui-teal" @click="share">
+            <span class="flex items-center gap-2"><UiIcon name="compare" :size="17" class="text-ui-teal" /> اشتراک‌گذاری این کالا</span>
+            <UiIcon name="chevron-start" :size="15" class="text-ui-subtle" />
+          </button>
         </div>
       </div>
-      <section class="compatibility" aria-labelledby="compatibility-title">
-        <div class="section-heading"><p class="market-eyebrow">پیش از خرید بررسی کنید</p><h2 id="compatibility-title">سازگاری با خودرو</h2></div>
-        <ul v-if="product.fitments?.length" class="fitments">
-          <li v-for="f in product.fitments" :key="f.variantId"><strong>{{f.variant.model.make.name}} / {{f.variant.model.name}}</strong><span>{{f.variant.name}}<span v-if="f.variant.years"> · {{f.variant.years}}</span></span></li>
-        </ul>
-        <p v-else class="muted">اطلاعات سازگاری ثبت نشده است؛ پیش از سفارش از تطبیق مشخصات فنی اطمینان حاصل کنید.</p>
-      </section>
-      <section v-if="product.specifications?.length" class="specifications" aria-labelledby="specifications-title">
-        <h2 id="specifications-title">مشخصات فنی</h2>
-        <dl class="spec-grid"><div v-for="s in product.specifications" :key="s.id"><dt>{{s.key || s.name}}</dt><dd>{{s.value}}</dd></div></dl>
-      </section>
-      <section v-if="relatedProducts.length || sameVehicleProducts.length" class="related" aria-label="پیشنهادهای بیشتر">
-        <div v-if="relatedProducts.length" class="related-block">
-          <div class="section-heading"><p class="market-eyebrow">پیشنهاد مشابه</p><h2>محصولات مرتبط</h2></div>
-          <div class="related-grid"><ProductCard v-for="item in relatedProducts" :key="item.id" :product="item" @add="addRelated" /></div>
-        </div>
-        <div v-if="sameVehicleProducts.length" class="related-block">
-          <div class="section-heading"><p class="market-eyebrow">برای خودروی شما</p><h2>سایر قطعات این خودرو</h2></div>
-          <div class="related-grid"><ProductCard v-for="item in sameVehicleProducts" :key="item.id" :product="item" @add="addRelated" /></div>
-        </div>
-      </section>
-    </template>
-  </section>
-</template>
 
-<style scoped>
-.product-page { padding-block: 32px 72px; color: #202623; background: #f8f7f4; }
-.breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; font-size: 12px; color: #656b65; }
-.breadcrumb a:hover, .retry:hover { color: #b5411e; }
-.retry { text-decoration: underline; text-underline-offset: 4px; }
-.product-layout { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: clamp(28px,5vw,72px); align-items: start; }
-.gallery, .product-details { min-width: 0; }
-.image-stage { display: grid; place-items: center; aspect-ratio: 1; padding: 32px; background: #fff; border: 1px solid #dedfd8; border-radius: 14px; overflow: hidden; }
-.image-stage img { width: 100%; height: 100%; max-height: 460px; object-fit: contain; }
-.image-stage video { width: 100%; height: 100%; max-height: 460px; background: #000; }
-.image-placeholder { color: #656b65; font-size: 14px; text-align: center; }
-.thumbnails { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-.thumbnail { position: relative; width: 72px; height: 72px; padding: 6px; border: 1px solid #dedfd8; border-radius: 8px; background: white; }
-.thumbnail.selected { border-color: #df592e; box-shadow: inset 0 0 0 1px #df592e; }
-.thumbnail:hover { border-color: #202623; }
-.thumbnail img, .thumbnail video { width: 100%; height: 100%; object-fit: contain; }
-.thumbnail-placeholder { font-size: 10px; color: #656b65; }
-.media-badge { position: absolute; inset-block-end: 4px; inset-inline-start: 4px; padding: 1px 5px; border-radius: 999px; background: rgba(32,38,35,.82); color: #fff; font-size: 9px; }
-.sku, .purchase-note { font-size: 12px; color: #656b65; }
-.meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.share { min-height: 32px; padding-inline: 10px; border: 1px solid #dedfd8; border-radius: 999px; background: #fff; font-size: 11px; color: #656b65; }
-.share:hover { border-color: #202623; color: #202623; }
-.share-note { margin-top: 6px; font-size: 11px; color: #386047; }
-.price-old { color: #9a9e94; font-size: 12px; }
-.discount-pill { padding: 2px 8px; border-radius: 999px; background: #fdece6; color: #b5411e; font-size: 11px; font-weight: 700; }
-.scarcity { margin-top: 8px; color: #b45309; font-size: 12px; font-weight: 600; }
-.description { margin-block: 24px; font-size: 14px; line-height: 2.2; color: #656b65; white-space: pre-line; overflow-wrap: anywhere; }
-.product-facts { border-block: 1px solid #dedfd8; padding-block: 12px; }
-.product-facts > div { display: flex; justify-content: space-between; gap: 20px; padding-block: 8px; font-size: 13px; }
-dt { color: #656b65; }
-dd { margin: 0; overflow-wrap: anywhere; }
-.in-stock { color: #386047; font-weight: 600; }
-.purchase { margin-top: 28px; display: grid; gap: 20px; }
-.price { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-.price > span { color: #656b65; font-size: 12px; }
-.price strong { font-size: clamp(22px,2.5vw,28px); }
-.price-block { display: grid; gap: 6px; }
-.price-values { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
-.price-unit, .price-words { color: #656b65; font-size: 12px; }
-.price-words { line-height: 2; }
-.purchase-note { margin-top: 16px; line-height: 2; }
-.added { margin-top: 16px; }
-.compatibility, .specifications { border-top: 1px solid #dedfd8; padding-top: 32px; margin-top: 48px; }
-h2 { font-size: 20px; font-weight: 700; }
-.section-heading { margin-bottom: 24px; }
-.fitments, .spec-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 32px; }
-.fitments li { display: flex; flex-direction: column; gap: 5px; border-bottom: 1px solid #dedfd8; padding: 18px 0; font-size: 13px; overflow-wrap: anywhere; }
-.fitments li > span, .muted { color: #656b65; font-size: 13px; line-height: 2; }
-.spec-grid { margin-top: 16px; }
-.spec-grid > div { display: flex; justify-content: space-between; gap: 20px; border-bottom: 1px solid #dedfd8; padding-block: 16px; font-size: 13px; }
-.related { display: grid; gap: 40px; border-top: 1px solid #dedfd8; margin-top: 48px; padding-top: 32px; }
-.related-block .section-heading { margin-bottom: 20px; }
-.related-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
-@media (max-width: 1024px) {
-  .related-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
-}
-@media (max-width: 767px) {
-  .product-page { padding-block: 24px 48px; }
-  .product-layout, .fitments, .spec-grid { grid-template-columns: minmax(0,1fr); }
-  .image-stage { max-height: 420px; padding: 24px; }
-  .compatibility, .specifications { margin-top: 32px; }
-  .related-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-}
-@media (max-width: 479px) {
-  .related-grid { grid-template-columns: minmax(0,1fr); }
-}
-</style>
+      <!-- related -->
+      <div class="mt-5 grid gap-5">
+        <RailScroller v-if="relatedProducts.length" title="کالاهای مشابه" to="/brands">
+          <ProductCard v-for="item in relatedProducts" :key="item.id" :product="item" @add="addRelated" />
+        </RailScroller>
+        <RailScroller v-if="sameVehicleProducts.length" title="سایر قطعات این خودرو" :subtitle="vehicle ? vehicleLabel : undefined" to="/brands">
+          <ProductCard v-for="item in sameVehicleProducts" :key="item.id" :product="item" @add="addRelated" />
+        </RailScroller>
+      </div>
+
+      <!-- mobile sticky purchase bar -->
+      <div class="fixed inset-x-0 bottom-[56px] z-30 border-t border-ui-line bg-white/97 px-3 py-2 backdrop-blur lg:hidden">
+        <div class="flex items-center gap-2">
+          <div class="min-w-0 flex-1">
+            <p v-if="discount" class="flex items-center gap-1.5">
+              <span class="badge-orange h-[17px] px-1.5 text-[10px]">{{ discount.toLocaleString('fa-IR') }}٪</span>
+              <s class="price-old text-[10.5px]">{{ formatTomanFull(product.compareAt) }}</s>
+            </p>
+            <p class="flex items-baseline gap-1 whitespace-nowrap">
+              <span class="text-[15px] font-black text-ui-ink">{{ formatTomanFull(product.price) }}</span>
+              <span class="text-[10px] font-semibold text-ui-muted">تومان</span>
+            </p>
+          </div>
+          <button type="button" class="btn-teal h-11 flex-1 gap-1.5 text-[12.5px]" :disabled="!inStock" @click="addCurrent">
+            <UiIcon :name="added ? 'check' : 'cart'" :size="17" />
+            {{ added ? 'اضافه شد' : inStock ? 'افزودن به سبد خرید' : 'ناموجود' }}
+          </button>
+        </div>
+      </div>
+    </template>
+
+    <div v-else class="grid gap-3 lg:grid-cols-[1fr_400px]">
+      <span class="skel aspect-square rounded-[22px]" />
+      <div class="grid gap-2">
+        <span class="skel h-7 w-3/4" />
+        <span class="skel h-4 w-1/2" />
+        <span class="skel h-64 rounded-[20px]" />
+      </div>
+    </div>
+  </div>
+</template>

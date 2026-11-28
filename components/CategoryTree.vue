@@ -118,10 +118,10 @@ const codeOf = (node: any) => node.code ?? null
 .tree-row { display: flex; align-items: center; gap: 2px; min-height: 40px; padding: 2px 6px 2px 2px; border-radius: 10px; padding-inline-start: calc(3px + var(--tree-depth, 0) * 18px); transition: background .15s, color .15s; }
 .is-dense .tree-row { min-height: 34px; }
 .tree-row:hover { background: var(--cat-hover, #f6f6f0); }
-.tree-row.is-selected { background: var(--cat-selected, #fcf0e9); color: var(--cat-accent, #b6411e); }
+.tree-row.is-selected { background: var(--cat-selected, rgb(var(--c-teal-wash))); color: var(--cat-accent, rgb(var(--c-teal-deep))); }
 .tree-row.is-selected .tree-name { font-weight: 700; }
 .tree-toggle { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 0; border-radius: 7px; background: transparent; color: #8b8f87; cursor: pointer; }
-.tree-toggle:hover { background: var(--cat-hover, #ecece3); color: var(--cat-accent, #b6411e); }
+.tree-toggle:hover { background: var(--cat-hover, rgb(var(--c-hair))); color: var(--cat-accent, rgb(var(--c-teal-deep))); }
 .tree-toggle svg { width: 13px; height: 13px; transition: transform .18s ease; }
 .tree-toggle svg.is-open { transform: rotate(90deg); }
 .tree-leaf { flex: none; display: grid; place-items: center; width: 26px; height: 26px; }
@@ -136,7 +136,7 @@ const codeOf = (node: any) => node.code ?? null
 .tree-actions { display: flex; flex: none; gap: 1px; opacity: 0; transition: opacity .15s; }
 .tree-row:hover .tree-actions, .tree-row:focus-within .tree-actions { opacity: 1; }
 .category-tree :deep(.tree-action) { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 7px; background: transparent; color: #858a80; cursor: pointer; }
-.category-tree :deep(.tree-action:hover) { background: #ecece3; color: var(--cat-accent, #b6411e); }
+.category-tree :deep(.tree-action:hover) { background: rgb(var(--c-hair)); color: var(--cat-accent, rgb(var(--c-teal-deep))); }
 .category-tree :deep(.tree-action.is-danger:hover) { background: #fbeceb; color: #b3362c; }
 .category-tree :deep(.tree-action svg) { width: 15px; height: 15px; }
 @media (hover: none) { .tree-actions { opacity: 1; } }

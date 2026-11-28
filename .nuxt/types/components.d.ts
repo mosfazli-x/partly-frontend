@@ -15,14 +15,26 @@ type LazyComponent<T> = DefineComponent<HydrationStrategies, {}, {}, {}, {}, {},
 
 interface _GlobalComponents {
   BrandLogo: typeof import("../../components/BrandLogo.vue")['default']
+  CarArt: typeof import("../../components/CarArt.vue")['default']
   CatalogBrowser: typeof import("../../components/CatalogBrowser.vue")['default']
+  CategoryIcon: typeof import("../../components/CategoryIcon.vue")['default']
+  CategoryMegaMenu: typeof import("../../components/CategoryMegaMenu.vue")['default']
   CategoryPicker: typeof import("../../components/CategoryPicker.vue")['default']
   CategoryTree: typeof import("../../components/CategoryTree.vue")['default']
+  MobileTabBar: typeof import("../../components/MobileTabBar.vue")['default']
   ProductCard: typeof import("../../components/ProductCard.vue")['default']
+  ProductFilters: typeof import("../../components/ProductFilters.vue")['default']
+  RailScroller: typeof import("../../components/RailScroller.vue")['default']
   SearchSelect: typeof import("../../components/SearchSelect.vue")['default']
+  SiteFooter: typeof import("../../components/SiteFooter.vue")['default']
+  SiteHeader: typeof import("../../components/SiteHeader.vue")['default']
+  SiteLogo: typeof import("../../components/SiteLogo.vue")['default']
+  UiIcon: typeof import("../../components/UiIcon.vue")['default']
+  UiModal: typeof import("../../components/UiModal.vue")['default']
   VehicleBrandStrip: typeof import("../../components/VehicleBrandStrip.vue")['default']
   VehicleFitmentPicker: typeof import("../../components/VehicleFitmentPicker.vue")['default']
   VehicleGarage: typeof import("../../components/VehicleGarage.vue")['default']
+  VehiclePickerDialog: typeof import("../../components/VehiclePickerDialog.vue")['default']
   VehicleScene: typeof import("../../components/VehicleScene.client.vue")['default']
   NuxtWelcome: typeof import("../../node_modules/nuxt/dist/app/components/welcome.vue")['default']
   NuxtLayout: typeof import("../../node_modules/nuxt/dist/app/components/nuxt-layout")['default']
@@ -48,14 +60,26 @@ interface _GlobalComponents {
   Body: typeof import("../../node_modules/nuxt/dist/head/runtime/components")['Body']
   NuxtIsland: typeof import("../../node_modules/nuxt/dist/app/components/nuxt-island")['default']
   LazyBrandLogo: LazyComponent<typeof import("../../components/BrandLogo.vue")['default']>
+  LazyCarArt: LazyComponent<typeof import("../../components/CarArt.vue")['default']>
   LazyCatalogBrowser: LazyComponent<typeof import("../../components/CatalogBrowser.vue")['default']>
+  LazyCategoryIcon: LazyComponent<typeof import("../../components/CategoryIcon.vue")['default']>
+  LazyCategoryMegaMenu: LazyComponent<typeof import("../../components/CategoryMegaMenu.vue")['default']>
   LazyCategoryPicker: LazyComponent<typeof import("../../components/CategoryPicker.vue")['default']>
   LazyCategoryTree: LazyComponent<typeof import("../../components/CategoryTree.vue")['default']>
+  LazyMobileTabBar: LazyComponent<typeof import("../../components/MobileTabBar.vue")['default']>
   LazyProductCard: LazyComponent<typeof import("../../components/ProductCard.vue")['default']>
+  LazyProductFilters: LazyComponent<typeof import("../../components/ProductFilters.vue")['default']>
+  LazyRailScroller: LazyComponent<typeof import("../../components/RailScroller.vue")['default']>
   LazySearchSelect: LazyComponent<typeof import("../../components/SearchSelect.vue")['default']>
+  LazySiteFooter: LazyComponent<typeof import("../../components/SiteFooter.vue")['default']>
+  LazySiteHeader: LazyComponent<typeof import("../../components/SiteHeader.vue")['default']>
+  LazySiteLogo: LazyComponent<typeof import("../../components/SiteLogo.vue")['default']>
+  LazyUiIcon: LazyComponent<typeof import("../../components/UiIcon.vue")['default']>
+  LazyUiModal: LazyComponent<typeof import("../../components/UiModal.vue")['default']>
   LazyVehicleBrandStrip: LazyComponent<typeof import("../../components/VehicleBrandStrip.vue")['default']>
   LazyVehicleFitmentPicker: LazyComponent<typeof import("../../components/VehicleFitmentPicker.vue")['default']>
   LazyVehicleGarage: LazyComponent<typeof import("../../components/VehicleGarage.vue")['default']>
+  LazyVehiclePickerDialog: LazyComponent<typeof import("../../components/VehiclePickerDialog.vue")['default']>
   LazyVehicleScene: LazyComponent<typeof import("../../components/VehicleScene.client.vue")['default']>
   LazyNuxtWelcome: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/welcome.vue")['default']>
   LazyNuxtLayout: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/nuxt-layout")['default']>

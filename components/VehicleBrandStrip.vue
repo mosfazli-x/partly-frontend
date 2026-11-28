@@ -50,7 +50,7 @@ const totalGroups = brandGroups.length
   background: linear-gradient(135deg, #fbfaf6, #f2f3ee);
 }
 .brand-strip__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; }
-.brand-strip__eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; color: #c45f3d; font-size: 11px; font-weight: 700; }
+.brand-strip__eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; color: rgb(var(--c-teal)); font-size: 11px; font-weight: 700; }
 .brand-strip__eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .brand-strip h2 { margin: 0 0 8px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; letter-spacing: -.8px; }
 .brand-strip__copy { max-width: 460px; margin: 0; color: #7c817a; font-size: 12px; line-height: 2; }
@@ -63,7 +63,7 @@ const totalGroups = brandGroups.length
 .brand-strip__item--more > span:first-child { font-size: 15px; line-height: 1; }
 .brand-strip__item:hover { transform: translateY(-2px); border-color: #b9c0b2; box-shadow: 0 8px 18px rgba(37, 40, 36, .06); }
 .brand-strip__item:hover :deep(img) { opacity: 1; }
-.brand-strip a:focus-visible { outline: 2px solid #c45f3d; outline-offset: 3px; border-radius: 999px; }
+.brand-strip a:focus-visible { outline: 2px solid rgb(var(--c-teal)); outline-offset: 3px; border-radius: 999px; }
 .brand-strip__all:focus-visible { border-radius: 8px; }
 @media (max-width: 640px) {
   .brand-strip { padding: 20px 16px; border-radius: 16px; }

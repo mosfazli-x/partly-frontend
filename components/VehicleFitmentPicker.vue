@@ -60,17 +60,17 @@ function clear() { emit('update:modelValue', []) }
 .fitment-picker { border: 1px solid #e3e4dd; border-radius: 12px; padding: 12px; background: #fcfcf8; }
 .fitment-toolbar { display: flex; gap: 8px; align-items: center; }
 .fitment-toolbar .market-input { flex: 1; min-width: 0; }
-.fitment-clear { flex: none; min-height: 38px; padding-inline: 12px; border: 1px solid #e2e3dc; border-radius: 8px; background: #fff; color: #a93a2e; font-size: 11px; cursor: pointer; }
+.fitment-clear { flex: none; min-height: 38px; padding-inline: 12px; border: 1px solid #e2e3dc; border-radius: 8px; background: #fff; color: rgb(var(--c-teal-deep)); font-size: 11px; cursor: pointer; }
 .fitment-count { margin: 8px 0; color: #777c72; font-size: 11px; }
 .fitment-selected { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
-.fitment-selected li { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 999px; background: #fdeee9; color: #a93a2e; font-size: 11px; }
+.fitment-selected li { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 999px; background: #fdeee9; color: rgb(var(--c-teal-deep)); font-size: 11px; }
 .fitment-selected button { border: 0; background: none; color: inherit; font-size: 11px; cursor: pointer; }
 .fitment-options { max-height: 260px; overflow: auto; margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .fitment-option { display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 10px; border: 1px solid transparent; border-radius: 8px; background: #fff; color: #3c423e; font-size: 12px; text-align: start; cursor: pointer; }
 .fitment-option:hover { border-color: #e3e4dd; }
-.fitment-option.selected { border-color: #df592e; background: #fff7f3; color: #a93a2e; }
+.fitment-option.selected { border-color: rgb(var(--c-teal)); background: rgb(var(--c-teal-wash)); color: rgb(var(--c-teal-deep)); }
 .fitment-dot { flex: none; width: 15px; height: 15px; border: 1.5px solid #b9bdb2; border-radius: 50%; background: #fff; }
-.fitment-option.selected .fitment-dot { border-color: #df592e; box-shadow: inset 0 0 0 3px #df592e; }
+.fitment-option.selected .fitment-dot { border-color: rgb(var(--c-teal)); box-shadow: inset 0 0 0 3px rgb(var(--c-teal)); }
 .fitment-name { overflow-wrap: anywhere; }
 .fitment-empty { margin: 8px 0 0; color: #777c72; font-size: 11px; }
 </style>

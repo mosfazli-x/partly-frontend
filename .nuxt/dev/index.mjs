@@ -2072,7 +2072,7 @@ async function errorHandler(error, event) {
 
 const rootDir = "C:/Users/Admin/Desktop/Pluck2/frontend";
 
-const appHead = {"meta":[{"name":"viewport","content":"width=device-width, initial-scale=1"},{"charset":"utf-8"},{"name":"description","content":"فروشگاه تخصصی قطعات یدکی خودرو و موتورسیکلت با تطبیق دقیق خودرو."}],"link":[],"style":[],"script":[],"noscript":[],"htmlAttrs":{"lang":"fa","dir":"rtl"},"title":"پارتلی — قطعه‌ای که دقیقاً می‌خورد"};
+const appHead = {"meta":[{"name":"viewport","content":"width=device-width, initial-scale=1"},{"charset":"utf-8"},{"name":"description","content":"فروشگاه تخصصی قطعات یدکی خودرو و موتورسیکلت با تطبیق دقیق خودرو."},{"name":"theme-color","content":"#0B7A75"}],"link":[{"rel":"icon","type":"image/svg+xml","href":"/favicon.svg"},{"rel":"apple-touch-icon","href":"/favicon.svg"}],"style":[],"script":[],"noscript":[],"htmlAttrs":{"lang":"fa","dir":"rtl"},"title":"پارتلی — قطعه‌ای که دقیقاً می‌خورد"};
 
 const appRootTag = "div";
 

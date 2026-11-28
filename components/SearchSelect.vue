@@ -84,5 +84,5 @@ function onKeydown(event: KeyboardEvent) {
 .search-select-list { position: absolute; z-index: 20; inset-inline: 0; top: calc(100% + 4px); max-height: 240px; overflow: auto; margin: 0; padding: 4px; list-style: none; border: 1px solid #e3e4dd; border-radius: 10px; background: #fff; box-shadow: 0 14px 32px rgba(32, 38, 35, .12); }
 .search-select-option { display: block; width: 100%; padding: 9px 11px; border: 0; border-radius: 7px; background: none; color: #3c423e; font-size: 12.5px; text-align: start; cursor: pointer; }
 .search-select-option:hover, .search-select-option.active { background: #f4f5ef; }
-.search-select-option.selected { color: #b6411e; font-weight: 700; }
+.search-select-option.selected { color: rgb(var(--c-teal-deep)); font-weight: 700; }
 </style>

@@ -1,81 +1,135 @@
 <script setup lang="ts">
-const {cart,loadCart,saveCart,money}=useMarketplace()
+const { cart, loadCart, saveCart } = useMarketplace()
 onMounted(loadCart)
-const total=computed(()=>cart.value.reduce((s,i)=>s+Number(i.price)*i.quantity,0))
-function quantity(item:any){item.quantity=Math.max(1,Math.min(Number(item.stock)||1000,Math.floor(Number(item.quantity)||1)));saveCart()}
-function remove(id:string){cart.value=cart.value.filter(i=>i.id!==id);saveCart()}
-useHead({title:'سبد خرید | پارتلی'})
+const total = computed(() => cart.value.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0))
+const itemCount = computed(() => cart.value.reduce((sum, item) => sum + Number(item.quantity || 0), 0))
+function changeQty(item: any, delta: number) {
+  item.quantity = Math.max(1, Math.min(Number(item.stock) || 1000, Math.floor(Number(item.quantity) || 1) + delta))
+  saveCart()
+}
+function setQty(item: any) {
+  item.quantity = Math.max(1, Math.min(Number(item.stock) || 1000, Math.floor(Number(item.quantity) || 1)))
+  saveCart()
+}
+function remove(id: string) {
+  cart.value = cart.value.filter(item => item.id !== id)
+  saveCart()
+}
+useHead({ title: 'سبد خرید | پارتلی' })
 </script>
 
 <template>
-  <section class="shell cart-page" dir="rtl">
-    <nav class="breadcrumb" aria-label="مسیر صفحه"><NuxtLink to="/brands">قطعات و برندها</NuxtLink><span aria-hidden="true">/</span><span aria-current="page">سبد خرید</span></nav>
-    <header class="page-heading"><p class="market-eyebrow">بررسی انتخاب‌ها</p><h1 class="market-title">سبد خرید</h1><p>قیمت و موجودی کالا هنگام ثبت سفارش دوباره بررسی می‌شود.</p></header>
-    <div v-if="!cart.length" class="market-panel market-empty">
-      <h2>سبد خرید شما خالی است.</h2><p>برای انتخاب قطعه، برندها و کالاها را بررسی کنید.</p><NuxtLink to="/brands" class="market-primary empty-link">مشاهده قطعات</NuxtLink>
+  <div class="mx-auto max-w-shell px-4 pb-10 pt-3 sm:px-6">
+    <nav class="mb-3 flex items-center gap-1 text-[11.5px] font-semibold text-ui-muted" aria-label="مسیر صفحه">
+      <NuxtLink to="/" class="hover:text-ui-teal-deep">خانه</NuxtLink>
+      <span class="text-ui-subtle">/</span>
+      <NuxtLink to="/brands" class="hover:text-ui-teal-deep">فروشگاه</NuxtLink>
+      <span class="text-ui-subtle">/</span>
+      <span class="text-ui-ink">سبد خرید</span>
+    </nav>
+
+    <div class="mb-3 flex items-end justify-between gap-2">
+      <h1 class="text-[20px] font-black text-ui-ink sm:text-[24px]">سبد خرید</h1>
+      <p v-if="cart.length" class="text-[11.5px] font-semibold text-ui-muted">{{ itemCount.toLocaleString('fa-IR') }} کالا در سبد شما</p>
     </div>
-    <div v-else class="cart-layout">
-      <section class="items-panel" aria-labelledby="items-title">
-        <div class="panel-heading"><h2 id="items-title">کالاهای سبد</h2><span>{{cart.length.toLocaleString('fa-IR')}} نوع کالا</span></div>
-        <article v-for="item in cart" :key="item.id" class="cart-item">
-          <div class="item-info"><NuxtLink :to="`/products/${item.slug}`" class="item-name">{{item.name}}</NuxtLink><p>قیمت واحد <span>{{money(item.price)}}</span></p><p class="unit-words">{{priceInWords(item.price)}}</p><p v-if="item.packaging">نوع بسته‌بندی <span>{{packagingLabel(item.packaging)}}</span></p></div>
-          <div class="item-controls"><label class="quantity-label">تعداد<input v-model.number="item.quantity" type="number" min="1" :max="item.stock" :aria-label="`تعداد ${item.name}`" class="market-input quantity-input" @change="quantity(item)"></label><button type="button" class="remove-button" :aria-label="`حذف ${item.name}`" @click="remove(item.id)">حذف</button></div>
-          <div class="line-total"><span>جمع کالا</span><strong>{{money(Number(item.price)*item.quantity)}}</strong></div>
+
+    <div v-if="!cart.length" class="panel flex flex-col items-center gap-3 px-6 py-16 text-center">
+      <span class="grid h-16 w-16 place-items-center rounded-full bg-ui-teal-wash text-ui-teal"><UiIcon name="cart" :size="30" /></span>
+      <h2 class="text-[16px] font-black text-ui-ink">سبد خرید شما خالی است</h2>
+      <p class="max-w-[360px] text-[12.5px] font-medium leading-6 text-ui-muted">قطعه موردنیاز خودروی خود را از فروشگاه انتخاب کنید؛ با انتخاب «خودروی من» فقط قطعات سازگار را می‌بینید.</p>
+      <NuxtLink to="/brands" class="btn-teal btn-md mt-1">مشاهده محصولات</NuxtLink>
+    </div>
+
+    <div v-else class="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <section class="panel p-3.5 lg:p-4" aria-labelledby="items-title">
+        <div class="mb-2 flex items-center justify-between gap-3 border-b border-ui-hair pb-2.5">
+          <h2 id="items-title" class="text-[14px] font-black text-ui-ink">کالاهای سبد</h2>
+          <NuxtLink to="/brands" class="text-[11.5px] font-bold text-ui-teal-deep hover:underline">افزودن کالای بیشتر</NuxtLink>
+        </div>
+
+        <article v-for="item in cart" :key="item.id" class="grid grid-cols-[64px_minmax(0,1fr)] gap-3 border-b border-ui-hair py-3 last:border-0 sm:grid-cols-[84px_minmax(0,1fr)_auto]">
+          <NuxtLink :to="`/products/${item.slug}`" class="grid h-16 w-16 place-items-center rounded-xl border border-ui-hair bg-white p-1 sm:h-20 sm:w-20">
+            <img v-if="item.image" :src="item.image" :alt="item.name" class="h-full w-full object-contain" loading="lazy" @error="($event.target as HTMLImageElement).style.display = 'none'">
+            <UiIcon v-else name="package" :size="26" class="text-ui-subtle" />
+          </NuxtLink>
+
+          <div class="min-w-0">
+            <NuxtLink :to="`/products/${item.slug}`" class="clamp-2 text-[12.5px] font-bold leading-6 text-ui-ink hover:text-ui-teal-deep">{{ item.name }}</NuxtLink>
+            <p class="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] font-semibold text-ui-muted">
+              <span v-if="item.brand">{{ item.brand }}</span>
+              <span v-if="item.packaging">· {{ packagingLabel(item.packaging) }}</span>
+            </p>
+            <p class="mt-1 text-[11px] font-medium text-ui-subtle">{{ priceInWords(item.price) }}</p>
+
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2 sm:hidden">
+              <div class="flex h-9 items-center gap-0.5 rounded-lg border border-ui-line bg-white px-1">
+                <button type="button" class="grid h-7 w-7 place-items-center rounded text-ui-ink hover:bg-ui-bg" aria-label="کاهش تعداد" @click="changeQty(item, -1)"><UiIcon name="minus" :size="14" /></button>
+                <input v-model.number="item.quantity" type="text" inputmode="numeric" class="w-8 border-0 bg-transparent text-center text-[12px] font-black outline-none" :aria-label="`تعداد ${item.name}`" @change="setQty(item)">
+                <button type="button" class="grid h-7 w-7 place-items-center rounded text-ui-ink hover:bg-ui-bg" aria-label="افزایش تعداد" @click="changeQty(item, 1)"><UiIcon name="plus" :size="14" /></button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[13px] font-black text-ui-ink">{{ formatTomanFull(Number(item.price) * item.quantity) }}<span class="ms-1 text-[10px] font-semibold text-ui-muted">تومان</span></span>
+                <button type="button" class="grid h-8 w-8 place-items-center rounded-lg text-ui-coral transition-colors hover:bg-ui-coral-soft" :aria-label="`حذف ${item.name}`" @click="remove(item.id)"><UiIcon name="trash" :size="16" /></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hidden flex-col items-end justify-between gap-2 sm:flex">
+            <div class="flex h-9 items-center gap-0.5 rounded-lg border border-ui-line bg-white px-1">
+              <button type="button" class="grid h-7 w-7 place-items-center rounded text-ui-ink hover:bg-ui-bg" aria-label="کاهش تعداد" @click="changeQty(item, -1)"><UiIcon name="minus" :size="14" /></button>
+              <input v-model.number="item.quantity" type="text" inputmode="numeric" class="w-8 border-0 bg-transparent text-center text-[12px] font-black outline-none" :aria-label="`تعداد ${item.name}`" @change="setQty(item)">
+              <button type="button" class="grid h-7 w-7 place-items-center rounded text-ui-ink hover:bg-ui-bg" aria-label="افزایش تعداد" @click="changeQty(item, 1)"><UiIcon name="plus" :size="14" /></button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="whitespace-nowrap text-[13px] font-black text-ui-ink">{{ formatTomanFull(Number(item.price) * item.quantity) }}<span class="ms-1 text-[10px] font-semibold text-ui-muted">تومان</span></span>
+              <button type="button" class="grid h-8 w-8 place-items-center rounded-lg text-ui-coral transition-colors hover:bg-ui-coral-soft" :aria-label="`حذف ${item.name}`" @click="remove(item.id)"><UiIcon name="trash" :size="16" /></button>
+            </div>
+          </div>
         </article>
-        <NuxtLink to="/brands" class="continue-link">ادامه خرید</NuxtLink>
       </section>
-      <aside class="market-panel summary" aria-labelledby="summary-title">
-        <h2 id="summary-title">خلاصه سبد</h2>
-        <dl><div class="summary-total"><dt>جمع کالاها</dt><dd>{{money(total)}}</dd></div></dl>
-        <p class="summary-note">پرداخت در محل. مبلغ و شرایط ارسال در مرحله بعد نمایش داده می‌شود.</p>
-        <NuxtLink to="/checkout" class="market-primary checkout-link">ادامه و ثبت سفارش</NuxtLink>
-        <p class="summary-footnote">اطلاعات ارسال را در مرحله بعد وارد کنید.</p>
+
+      <aside class="panel p-4 lg:sticky lg:top-[176px]" aria-labelledby="summary-title">
+        <h2 id="summary-title" class="text-[14px] font-black text-ui-ink">خلاصه سفارش</h2>
+        <dl class="mt-3 grid gap-2 text-[12.5px]">
+          <div class="flex items-center justify-between gap-2">
+            <dt class="text-ui-muted">تعداد اقلام</dt>
+            <dd class="font-bold text-ui-ink">{{ itemCount.toLocaleString('fa-IR') }} عدد</dd>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <dt class="text-ui-muted">هزینه ارسال</dt>
+            <dd class="font-bold text-ui-green">رایگان</dd>
+          </div>
+          <div class="mt-1 flex items-center justify-between gap-2 border-t border-ui-hair pt-2.5">
+            <dt class="font-extrabold text-ui-ink">مبلغ قابل پرداخت</dt>
+            <dd class="whitespace-nowrap text-[17px] font-black text-ui-ink">{{ formatTomanFull(total) }}<span class="ms-1 text-[10.5px] font-semibold text-ui-muted">تومان</span></dd>
+          </div>
+        </dl>
+        <p class="mt-1 text-end text-[10.5px] font-medium text-ui-subtle">{{ priceInWords(total) }}</p>
+
+        <NuxtLink to="/checkout" class="btn-teal btn-lg mt-3 w-full">
+          ادامه فرآیند خرید
+          <UiIcon name="chevron-start" :size="16" />
+        </NuxtLink>
+        <NuxtLink to="/brands" class="btn-ghost btn-md mt-1.5 w-full">ادامه خرید</NuxtLink>
+
+        <ul class="mt-3 grid gap-1.5 border-t border-ui-hair pt-2.5 text-[11px] font-semibold text-ui-muted">
+          <li class="flex items-center gap-1.5"><UiIcon name="shield" :size="14" class="text-ui-teal" /> ضمانت اصالت کالا</li>
+          <li class="flex items-center gap-1.5"><UiIcon name="truck" :size="14" class="text-ui-teal" /> ارسال به سراسر کشور</li>
+          <li class="flex items-center gap-1.5"><UiIcon name="refresh" :size="14" class="text-ui-teal" /> بازگشت کالا تا ۷ روز</li>
+        </ul>
       </aside>
     </div>
-  </section>
-</template>
 
-<style scoped>
-.cart-page { padding-block: 32px 72px; color: #202623; background: #f8f7f4; }
-.breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; font-size: 12px; color: #656b65; }
-.breadcrumb a:hover, .item-name:hover, .continue-link:hover { color: #b5411e; }
-.page-heading { margin-bottom: 36px; }
-.page-heading > p:last-child { font-size: 13px; color: #656b65; line-height: 2; }
-.cart-layout { display: grid; grid-template-columns: minmax(0,1fr) 340px; gap: 40px; align-items: start; }
-.items-panel { min-width: 0; }
-.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid #dedfd8; }
-h2 { font-size: 17px; font-weight: 700; }
-.panel-heading > span { font-size: 12px; color: #656b65; }
-.cart-item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px 24px; border-bottom: 1px solid #dedfd8; padding-block: 26px; }
-.item-info { min-width: 0; }
-.item-name { font-size: 15px; font-weight: 600; line-height: 2; overflow-wrap: anywhere; }
-.item-info p { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12px; color: #656b65; }
-.item-info .unit-words { margin-top: 2px; color: #8a8f86; font-size: 11px; }
-.item-controls { display: flex; align-items: end; gap: 12px; }
-.quantity-label { display: grid; gap: 6px; font-size: 11px; color: #656b65; }
-.quantity-input { width: 88px; text-align: center; padding-inline: 8px; }
-.remove-button { min-width: 44px; min-height: 46px; font-size: 12px; color: #b5411e; text-decoration: underline; text-underline-offset: 4px; }
-.line-total { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; }
-.line-total > span { color: #656b65; font-size: 12px; }
-.continue-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; font-size: 13px; text-decoration: underline; text-underline-offset: 5px; }
-.summary { position: sticky; top: 112px; }
-.summary-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-block: 24px; padding-block: 20px; border-block: 1px solid #dedfd8; font-size: 14px; }
-.summary-total dd { margin: 0; font-weight: 700; }
-.summary-note, .summary-footnote { color: #656b65; font-size: 12px; line-height: 2; }
-.summary-note { margin-bottom: 24px; }
-.checkout-link { width: 100%; }
-.summary-footnote { margin-top: 14px; text-align: center; }
-.market-empty h2 { color: #202623; margin-bottom: 8px; }
-.empty-link { margin-top: 24px; }
-@media (max-width: 900px) {
-  .cart-layout { grid-template-columns: minmax(0,1fr); gap: 28px; }
-  .summary { position: static; }
-}
-@media (max-width: 479px) {
-  .cart-page { padding-block: 24px 48px; }
-  .cart-item { grid-template-columns: minmax(0,1fr); }
-  .item-controls { justify-content: space-between; }
-  .quantity-label { display: flex; align-items: center; gap: 12px; }
-  .line-total { flex-wrap: wrap; }
-}
-</style>
+    <section class="mt-4" aria-label="مزیت‌های خرید">
+      <ul class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <li v-for="point in TRUST_POINTS" :key="point.title" class="flex items-center gap-3 rounded-2xl border border-ui-line bg-white px-3.5 py-3">
+          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ui-teal-soft text-ui-teal-deep"><UiIcon :name="point.icon" :size="20" /></span>
+          <span class="min-w-0">
+            <span class="block text-[12.5px] font-extrabold text-ui-ink">{{ point.title }}</span>
+            <span class="block text-[10.5px] font-medium leading-5 text-ui-muted">{{ point.text }}</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+  </div>
+</template>

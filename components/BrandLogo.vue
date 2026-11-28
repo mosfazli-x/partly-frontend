@@ -34,7 +34,7 @@ watch(() => props.brand.logo, () => { failed.value = false })
   display: grid;
   place-items: center;
   flex: none;
-  color: #15252d;
+  color: rgb(var(--c-ink));
 }
 .brand-logo img {
   width: 100%;

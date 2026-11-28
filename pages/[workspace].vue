@@ -20,6 +20,17 @@ let imageVersion = 0
 const tabs = computed(() => isAdmin.value ? [['dashboard','نمای کلی'],['products','بررسی کالاها'],['users','کاربران و فروشندگان'],['orders','سفارش‌ها'],['categories','دسته‌بندی‌ها'],['profile','حساب کاربری']] : isVendor.value ? [['dashboard','نمای کلی'],['products','کالاهای من'],['orders','سفارش‌های فروشگاه'],['profile','اطلاعات فروشگاه']] : [['orders','سفارش‌های من'],['profile','اطلاعات حساب']])
 const labels: Record<string,string> = { ACTIVE:'فعال',PENDING:'در انتظار',SUSPENDED:'تعلیق',REJECTED:'رد شده',PROCESSING:'در حال آماده‌سازی',SHIPPED:'ارسال شده',DELIVERED:'تحویل شده',CANCELLED:'لغو شده',CUSTOMER:'خریدار',VENDOR:'فروشنده',ADMIN:'مدیر',products:'کالاها',orders:'سفارش‌ها',revenue:'فروش تحویل‌شده',lowStock:'موجودی کم',users:'کاربران',vendors:'فروشندگان',pendingProducts:'کالاهای در انتظار' }
 const productCategoryFilter = ref('')
+/** Tinted icon per dashboard stat so the overview reads at a glance. */
+const STAT_TONES: Record<string, { icon: string; bg: string; ink: string }> = {
+  users: { icon: 'user', bg: 'bg-ui-blue-soft', ink: 'text-ui-blue' },
+  vendors: { icon: 'grid', bg: 'bg-ui-violet-soft', ink: 'text-ui-violet' },
+  products: { icon: 'package', bg: 'bg-ui-teal-soft', ink: 'text-ui-teal-deep' },
+  orders: { icon: 'receipt', bg: 'bg-ui-orange-wash', ink: 'text-ui-orange-text' },
+  pendingProducts: { icon: 'clock', bg: 'bg-ui-coral-soft', ink: 'text-ui-coral' },
+  revenue: { icon: 'tag', bg: 'bg-ui-green-soft', ink: 'text-ui-green' },
+  lowStock: { icon: 'trend-up', bg: 'bg-ui-orange-soft', ink: 'text-ui-orange-deep' },
+}
+const statTone = (key: string) => STAT_TONES[key] || { icon: 'sparkle', bg: 'bg-ui-hair', ink: 'text-ui-muted' }
 const productCategoryScope = computed(() => {
   if (!productCategoryFilter.value) return null
   const node = findCategoryNode(categories.value as any, productCategoryFilter.value, 'id')
@@ -223,7 +234,7 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 <div>
 <p class="market-eyebrow">فضای کاری پارتلی</p>
 <h1 class="market-title">{{ isAdmin ? 'مدیریت سایت' : isVendor ? 'داشبورد فروشنده' : 'حساب کاربری' }}</h1>
-<p class="text-sm text-slate-500">{{ user?.shopName || user?.name }}، خوش آمدید.</p>
+<p class="text-sm text-ui-muted">{{ user?.shopName || user?.name }}، خوش آمدید.</p>
 </div>
 <button class="market-secondary" @click="logout">خروج از حساب</button>
 </div>
@@ -231,7 +242,7 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 </div>
 <div v-else-if="isVendor && user?.status !== 'ACTIVE' && !busy" class="market-panel">
 <h2 class="text-xl font-bold">فروشگاه در انتظار تأیید</h2>
-<p class="mt-3 text-slate-500">درخواست ثبت فروشگاه دریافت شد. پس از بررسی مدیر، امکان ثبت کالا و مدیریت سفارش‌ها فعال می‌شود.</p>
+<p class="mt-3 text-ui-muted">درخواست ثبت فروشگاه دریافت شد. پس از بررسی مدیر، امکان ثبت کالا و مدیریت سفارش‌ها فعال می‌شود.</p>
 </div>
 <div v-else class="grid gap-6 lg:grid-cols-[220px_1fr]">
 <aside class="market-panel h-fit">
@@ -246,10 +257,15 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 <div v-if="notice" class="market-success" role="status">{{ notice }}</div>
 <div v-if="busy" class="market-panel" role="status">در حال دریافت اطلاعات…</div>
 <template v-else-if="tab==='dashboard'">
-<div class="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-<div v-for="(value,key) in dashboard?.stats" :key="key" class="market-panel">
-<p class="text-sm text-slate-500">{{ labels[key] || key }}</p>
-<p class="mt-3 text-2xl font-black">{{ key==='revenue'?money(value):Number(value).toLocaleString('fa-IR') }}</p>
+<div class="mb-4 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+<div v-for="(value,key) in dashboard?.stats" :key="key" class="panel flex items-center gap-3 p-3.5">
+<span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl" :class="statTone(String(key)).bg">
+<UiIcon :name="statTone(String(key)).icon" :size="19" :class="statTone(String(key)).ink" />
+</span>
+<span class="min-w-0">
+<span class="block text-[11.5px] font-bold text-ui-muted">{{ labels[key] || key }}</span>
+<span class="mt-0.5 block truncate text-[18px] font-black text-ui-ink">{{ key==='revenue'?money(value):Number(value).toLocaleString('fa-IR') }}</span>
+</span>
 </div>
 </div>
 <div class="market-panel">
@@ -306,7 +322,7 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 <tr v-for="p in filtered" :key="p.id">
 <td>
 <strong>{{ p.name }}</strong>
-<p class="text-xs text-slate-500">{{ p.sku }} · {{ p.vendor?.shopName || p.brand }}</p>
+<p class="text-xs text-ui-muted">{{ p.sku }} · {{ p.vendor?.shopName || p.brand }}</p>
 </td>
 <td>{{ money(p.price) }}<p class="text-xs">{{ p.stock }} عدد</p>
 </td>
@@ -334,7 +350,7 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 </thead>
 <tbody>
 <tr v-for="u in filtered" :key="u.id">
-<td>{{ u.name }}<p class="text-xs text-slate-500">{{ u.phone }} {{ u.shopName }}</p>
+<td>{{ u.name }}<p class="text-xs text-ui-muted">{{ u.phone }} {{ u.shopName }}</p>
 </td>
 <td>{{ labels[u.role] }} / {{ labels[u.status] }}</td>
 <td>
@@ -356,7 +372,7 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 <div class="category-manager-head">
 <div>
 <h3 class="text-lg font-bold">درخت دسته‌بندی‌ها</h3>
-<p class="mt-1 text-xs leading-6 text-slate-500">هر شاخه را باز کنید تا زیرشاخه‌هایش جدا نمایش داده شوند. کد سه‌رقمی ریشه به همه زیرشاخه‌ها ارث می‌رسد.</p>
+<p class="mt-1 text-xs leading-6 text-ui-muted">هر شاخه را باز کنید تا زیرشاخه‌هایش جدا نمایش داده شوند. کد سه‌رقمی ریشه به همه زیرشاخه‌ها ارث می‌رسد.</p>
 </div>
 <span class="market-badge">{{ visibleCategoryCount.toLocaleString('fa-IR') }} دسته</span>
 <div v-if="!categorySearch" class="flex items-center gap-2">
@@ -385,18 +401,18 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 <strong>سفارش {{ o.id.slice(-8).toUpperCase() }}</strong>
 <span class="market-badge">{{ labels[orderStatus(o)] }}</span>
 </div>
-<p class="my-3 text-sm text-slate-500">{{ o.name }} · {{ o.phone }} · {{ new Date(o.createdAt).toLocaleDateString('fa-IR') }}</p>
+<p class="my-3 text-sm text-ui-muted">{{ o.name }} · {{ o.phone }} · {{ new Date(o.createdAt).toLocaleDateString('fa-IR') }}</p>
 <p class="text-sm">{{ o.address }} · کد پستی {{ o.postalCode }}</p>
 <ul class="my-4 space-y-2">
 <li v-for="item in o.items" :key="item.id" class="flex justify-between gap-4 text-sm">
-<span>{{ item.name }} × {{ item.quantity }} <small class="text-slate-400">{{ labels[item.status] }}</small>
+<span>{{ item.name }} × {{ item.quantity }} <small class="text-ui-subtle">{{ labels[item.status] }}</small>
 </span>
 <span>{{ money(Number(item.price)*item.quantity) }}</span>
 </li>
 </ul>
 <div class="flex flex-wrap justify-between gap-3 border-t pt-4">
 <strong>{{ money(o.total) }}</strong>
-<span class="text-xs text-slate-500">پرداخت در محل</span>
+<span class="text-xs text-ui-muted">پرداخت در محل</span>
 </div>
 <div v-if="isAdmin||isVendor" class="mt-4 flex flex-wrap gap-2">
 <button v-for="status in nextStatuses(orderStatus(o))" :key="status" :disabled="saving" class="market-secondary" @click="mutate(`${prefix}/orders/${o.id}`,{status})">{{ labels[status] }}</button>
@@ -474,7 +490,7 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 </label>
 <div class="market-label">دسته‌بندی
 <CategoryPicker v-model="form.categoryId" :categories="categories" value-key="id" placeholder="جستجوی نام یا کد دسته‌بندی…" aria-label="انتخاب دسته‌بندی کالا" />
-<p class="mt-1 text-xs leading-5 text-slate-500">{{ productCategoryLabel }}</p>
+<p class="mt-1 text-xs leading-5 text-ui-muted">{{ productCategoryLabel }}</p>
 </div>
 <label class="market-label">نوع بسته‌بندی<select v-model="form.packaging" required class="market-input">
 <option value="" disabled>انتخاب نوع بسته‌بندی</option>
@@ -489,11 +505,11 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 </div>
 <fieldset v-if="isAdmin" class="mb-5 rounded-xl border p-4">
 <legend class="px-2 text-sm font-bold">تصویرها و ویدیوهای کالا</legend>
-<p class="mb-3 text-xs leading-6 text-slate-500">فقط مدیر می‌تواند فایل بارگذاری کند. تصاویر JPEG، PNG، WebP، GIF، AVIF، BMP، TIFF و HEIC تا ۱۰ مگابایت؛ ویدیوهای MP4، WebM، OGG، MOV، M4V، AVI، MPEG، 3GP و MKV تا ۵۰ مگابایت. تصویر نخست، تصویر اصلی کالا است و ویدیوها به گالری اضافه می‌شوند.</p>
-<div class="mb-3 flex h-40 items-center justify-center overflow-hidden rounded-lg bg-slate-100">
+<p class="mb-3 text-xs leading-6 text-ui-muted">فقط مدیر می‌تواند فایل بارگذاری کند. تصاویر JPEG، PNG، WebP، GIF، AVIF، BMP، TIFF و HEIC تا ۱۰ مگابایت؛ ویدیوهای MP4، WebM، OGG، MOV، M4V، AVI، MPEG، 3GP و MKV تا ۵۰ مگابایت. تصویر نخست، تصویر اصلی کالا است و ویدیوها به گالری اضافه می‌شوند.</p>
+<div class="mb-3 flex h-40 items-center justify-center overflow-hidden rounded-lg bg-ui-bg">
 <video v-if="form.image && isVideoUrl(form.image)" :src="form.image" controls muted playsinline class="h-full w-full object-contain" aria-label="پیش‌نمایش ویدیوی کالا" />
 <img v-else-if="form.image" :src="form.image" alt="پیش‌نمایش تصویر کالا" class="h-full w-full object-contain">
-<span v-else class="text-xs text-slate-500">پیش‌نمایش تصویر</span>
+<span v-else class="text-xs text-ui-muted">پیش‌نمایش تصویر</span>
 </div>
 <div v-if="form.images.length" class="mb-3 flex flex-wrap gap-2">
 <figure v-for="(url, i) in form.images" :key="url" class="relative">
@@ -505,9 +521,9 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 </div>
 <label class="market-label" :class="{'pointer-events-none opacity-60': imageUploading}">انتخاب فایل‌های تصویر و ویدیو (چندتایی)<input type="file" :accept="MEDIA_ACCEPT" multiple class="market-input" :disabled="imageUploading || saving" @change="pickProductImages">
 </label>
-<p v-if="imageUploading" class="text-xs text-slate-500" role="status">در حال بارگذاری «{{ imageFileName }}»…</p>
+<p v-if="imageUploading" class="text-xs text-ui-muted" role="status">در حال بارگذاری «{{ imageFileName }}»…</p>
 </fieldset>
-<p class="mb-5 text-sm text-slate-500">{{ isAdmin ? 'این کالا به‌نام فروشگاه پارتلی و فعال ثبت می‌شود.' : 'کالا پس از ثبت یا ویرایش برای بررسی مدیر ارسال می‌شود.' }}</p>
+<p class="mb-5 text-sm text-ui-muted">{{ isAdmin ? 'این کالا به‌نام فروشگاه پارتلی و فعال ثبت می‌شود.' : 'کالا پس از ثبت یا ویرایش برای بررسی مدیر ارسال می‌شود.' }}</p>
 </template>
 <button class="market-primary" :disabled="saving || imageUploading">{{ imageUploading ? 'در حال بارگذاری فایل…' : saving ? 'در حال ذخیره…' : 'ذخیره' }}</button>
 </form>
@@ -525,15 +541,15 @@ useHead({title: isAdmin.value?'مدیریت پارتلی':isVendor.value?'پنل
 .category-manager :deep(.category-tree) { max-height: 62vh; overflow-y: auto; padding-inline-end: 4px; }
 .category-manager-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .category-tool { min-height: 30px; padding-inline: 10px; border: 1px solid #e2e3dc; border-radius: 8px; background: #fff; color: #687064; font-size: 10.5px; font-weight: 600; transition: border-color .15s, color .15s; }
-.category-tool:hover { border-color: #c7c9c0; color: #b6411e; }
+.category-tool:hover { border-color: rgb(var(--c-line)); color: rgb(var(--c-teal-deep)); }
 .category-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
 .category-form-grid > * { min-width: 0; }
 .category-hint { margin: 0 0 18px; padding: 10px 12px; border-radius: 10px; background: #f6f7f2; color: #6b7066; font-size: 11px; line-height: 1.9; }
-.category-hint.is-error { background: #fdf0ee; color: #a93a2e; }
+.category-hint.is-error { background: #fdf0ee; color: rgb(var(--c-teal-deep)); }
 .cat-equipment { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border: 1px solid #e3e4dd; border-radius: 10px; background: #fafaf7; font-size: 12px; }
 .cat-equipment-dot { width: 8px; height: 8px; border-radius: 50%; background: #b9bdb2; }
 .cat-equipment.is-car .cat-equipment-dot { background: #3f7f5a; }
-.cat-equipment.is-moto .cat-equipment-dot { background: #b6411e; }
+.cat-equipment.is-moto .cat-equipment-dot { background: rgb(var(--c-teal-deep)); }
 .cat-equipment-note { margin-inline-start: auto; color: #9a9e94; font-size: 9.5px; }
 .price-words { display: block; margin-top: 4px; color: #777c72; font-size: 11px; line-height: 1.9; }
 .sku-preview { margin: 4px 0 0; padding: 9px 12px; border: 1px dashed #d9dbd2; border-radius: 10px; background: #fafaf6; color: #6b7066; font-size: 12px; line-height: 1.9; }

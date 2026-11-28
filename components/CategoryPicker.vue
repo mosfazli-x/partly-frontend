@@ -138,9 +138,9 @@ onBeforeUnmount(() => {
 .picker-trigger { display: flex; flex: 1; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--picker-border, #dcddd8); border-radius: 10px; background: #fff; color: var(--picker-ink, #191b1d); font: inherit; font-size: 12px; text-align: start; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
 .is-compact .picker-trigger { min-height: 40px; font-size: 11.5px; }
 .picker-trigger:hover:not(:disabled) { border-color: #b9bcb5; }
-.picker-trigger:focus-visible { outline: 2px solid var(--picker-accent, #c94822); outline-offset: 2px; }
+.picker-trigger:focus-visible { outline: 2px solid var(--picker-accent, rgb(var(--c-teal))); outline-offset: 2px; }
 .picker-trigger:disabled { background: #f5f5f1; color: #949a96; cursor: not-allowed; }
-.is-open .picker-trigger { border-color: var(--picker-accent, #c94822); box-shadow: 0 0 0 3px rgba(201, 72, 34, .1); }
+.is-open .picker-trigger { border-color: var(--picker-accent, rgb(var(--c-teal))); box-shadow: 0 0 0 3px rgba(201, 72, 34, .1); }
 .picker-value { display: flex; flex: 1; align-items: center; gap: 8px; min-width: 0; }
 .picker-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .picker-value.is-placeholder .picker-name { color: #979b93; }
@@ -160,7 +160,7 @@ onBeforeUnmount(() => {
 .picker-body { flex: 1; overflow: auto; padding: 2px 8px 8px; }
 .picker-all { display: flex; width: 100%; align-items: center; min-height: 34px; margin-bottom: 2px; padding: 4px 10px; border: 0; border-radius: 8px; background: transparent; color: #5b6057; font: inherit; font-size: 12px; text-align: start; cursor: pointer; }
 .picker-all:hover { background: #f6f6f0; }
-.picker-all.is-active { background: #fcf0e9; color: var(--picker-accent, #b6411e); font-weight: 700; }
+.picker-all.is-active { background: rgb(var(--c-teal-wash)); color: var(--picker-accent, rgb(var(--c-teal-deep))); font-weight: 700; }
 .picker-empty { padding: 18px 12px; color: #8b8f87; font-size: 11.5px; line-height: 1.9; text-align: center; }
 .picker-hint { margin: 0; padding: 8px 14px; border-top: 1px solid #f0f0ea; color: #979b93; font-size: 10px; line-height: 1.8; }
 </style>
