@@ -23,7 +23,7 @@ async function load() {
   } catch (e) { error.value = message(e) } finally { busy.value = false }
 }
 onMounted(load)
-useHead({ title: 'پیگیری سفارش | پارتلی' })
+useHead({ title: 'پیگیری سفارش | پلاک ۲' })
 </script>
 
 <template>

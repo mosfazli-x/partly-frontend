@@ -44,7 +44,7 @@ const filteredRows = computed(() => {
 
 const filtersActive = computed(() => Boolean(modelQuery.value.trim()) || bodyFilter.value !== 'all')
 const featuredKeys = computed(() => new Set(filteredRows.value.slice(0, 3).map(row => row.key)))
-const lastUpdatedLabel = computed(() => modelRows.value.length ? 'مدل‌ها مستقیم از کاتالوگ پارتلی خوانده می‌شوند' : '')
+const lastUpdatedLabel = computed(() => modelRows.value.length ? 'مدل‌ها مستقیم از کاتالوگ پلاک ۲ خوانده می‌شوند' : '')
 
 const otherBrands = computed(() => {
   const used = new Set([brand.value?.slug])
@@ -103,8 +103,8 @@ watch(() => route.params.brand, () => { modelQuery.value = ''; bodyFilter.value 
 watch(() => brand.value?.slug, slug => { if (slug) load() }, { immediate: true })
 
 useHead(() => ({
-  title: brand.value ? `مدل‌های ${brand.value.name} | پارتلی` : 'برند خودرو | پارتلی',
-  meta: [{ name: 'description', content: brand.value ? `فهرست مدل‌ها و تیپ‌های ${brand.value.name} در بازار ایران همراه با قطعات سازگار در پارتلی.` : 'فهرست برندهای خودرو.' }],
+  title: brand.value ? `مدل‌های ${brand.value.name} | پلاک ۲` : 'برند خودرو | پلاک ۲',
+  meta: [{ name: 'description', content: brand.value ? `فهرست مدل‌ها و تیپ‌های ${brand.value.name} در بازار ایران همراه با قطعات سازگار در پلاک ۲.` : 'فهرست برندهای خودرو.' }],
 }))
 </script>
 

@@ -8,7 +8,7 @@ const { data: home } = await useAsyncData('home-merchandising', () => api<any>('
 const deals = computed(() => (home.value?.deals ?? []) as any[])
 const rawBest = computed(() => (home.value?.bestSellers ?? []) as any[])
 const rawNew = computed(() => (home.value?.newest ?? []) as any[])
-const categories = computed(() => (home.value?.categories ?? []) as any[])
+const categories = computed(() => (home.value?.categories ?? []).filter((cat: any) => Number(cat?.productCount ?? cat?.directProductCount ?? 0) > 0) as any[])
 // A fresh catalog has no sales history yet; fall back so the rails never render empty.
 const bestSellers = computed(() => rawBest.value.length ? rawBest.value : rawNew.value.slice(0, 8))
 const newest = computed(() => rawNew.value.length ? rawNew.value : deals.value.slice(0, 8))
@@ -27,7 +27,7 @@ function price(product: any) { return formatTomanFull(product?.price) }
 /* ---------------- hero ---------------- */
 const slides = [
   {
-    eyebrow: 'پیشنهاد ویژه پارتلی',
+    eyebrow: 'پیشنهاد ویژه پلاک ۲',
     title: 'با ارسال رایگان و تخفیف ویژه!',
     text: 'قطعه موردنیاز خودروی خود را انتخاب کنید و با قیمت تخفیف‌خورده، بدون هزینه ارسال سفارش دهید.',
     cta: 'خرید با تخفیف',
@@ -89,6 +89,9 @@ const steps = [
 
 const heroCategories = computed(() => categories.value.slice(0, 8))
 const popularBrands = computed(() => (home.value?.brands ?? []).slice(0, 8) as any[])
+const hasCategory = (slug: string) => categories.value.some((cat: any) => cat.slug === slug)
+const showBrakingPromo = computed(() => hasCategory('braking-system'))
+const showEnginePromo = computed(() => hasCategory('engine-drivetrain'))
 
 onMounted(() => {
   load()
@@ -102,7 +105,7 @@ onBeforeUnmount(() => {
 })
 
 useHead({
-  title: 'پارتلی | فروشگاه آنلاین لوازم یدکی خودرو',
+  title: 'پلاک ۲ | فروشگاه آنلاین لوازم یدکی خودرو',
   meta: [{ name: 'description', content: 'خرید آنلاین لوازم یدکی خودرو با ضمانت اصالت، انتخاب بر اساس خودرو و ارسال به سراسر کشور.' }],
 })
 </script>
@@ -182,7 +185,7 @@ useHead({
 
     <div class="relative z-10 mx-auto max-w-shell px-4 pb-6 sm:px-6">
       <!-- category tiles -->
-      <section class="-mt-4 rounded-[22px] border border-ui-line bg-white p-3 shadow-card lg:-mt-12 lg:p-4" aria-label="دسته‌بندی قطعات">
+      <section v-if="heroCategories.length" class="-mt-4 rounded-[22px] border border-ui-line bg-white p-3 shadow-card lg:-mt-12 lg:p-4" aria-label="دسته‌بندی قطعات">
         <ul class="grid grid-cols-4 gap-1 sm:gap-1.5 lg:grid-cols-8">
           <li v-for="cat in heroCategories" :key="cat.id || cat.slug">
             <NuxtLink :to="`/brands?category=${cat.slug}`" class="group flex h-full flex-col items-center gap-1.5 rounded-2xl px-1 py-2 text-center transition-colors hover:bg-ui-teal-wash lg:gap-2 lg:px-2 lg:py-2.5">
@@ -262,8 +265,8 @@ useHead({
       </section>
 
       <!-- promo duo -->
-      <section class="mt-4 grid gap-3 md:grid-cols-2" aria-label="معرفی خدمات">
-        <article class="relative overflow-hidden rounded-[24px] bg-ui-teal-deep px-5 py-5 text-white lg:px-7 lg:py-7">
+      <section v-if="showBrakingPromo || showEnginePromo" class="mt-4 grid gap-3 md:grid-cols-2" aria-label="معرفی خدمات">
+        <article v-if="showBrakingPromo" class="relative overflow-hidden rounded-[24px] bg-ui-teal-deep px-5 py-5 text-white lg:px-7 lg:py-7">
           <div class="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/5" aria-hidden="true" />
           <div class="relative flex items-center gap-3">
             <div class="min-w-0 flex-1">
@@ -281,7 +284,7 @@ useHead({
           </div>
         </article>
 
-        <article class="relative overflow-hidden rounded-[24px] bg-ui-night px-5 py-5 text-white lg:px-7 lg:py-7">
+        <article v-if="showEnginePromo" class="relative overflow-hidden rounded-[24px] bg-ui-night px-5 py-5 text-white lg:px-7 lg:py-7">
           <div class="absolute -left-12 -top-12 h-44 w-44 rounded-full bg-white/5" aria-hidden="true" />
           <div class="relative flex items-center gap-3">
             <div class="min-w-0 flex-1">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { user, restore, login, message } = useMarketplace()
-useHead({ title: 'ورود و ثبت‌نام | پارتلی' })
+useHead({ title: 'ورود و ثبت‌نام | پلاک ۲' })
 const register = ref(false)
 const busy = ref(false)
 const error = ref('')
@@ -27,7 +27,7 @@ async function submit() {
         <div class="relative flex h-full flex-col">
           <SiteLogo tone="light" size="md" />
           <h2 class="mt-8 text-[24px] font-black leading-10">قطعه درست<br>برای خودروی شما</h2>
-          <p class="mt-3 max-w-[320px] text-[12.5px] leading-7 text-white/75">با حساب کاربری پارتلی، سفارش‌ها را پیگیری کنید، سبد خرید خود را حفظ کنید و از پیشنهادهای ویژه زودتر باخبر شوید.</p>
+          <p class="mt-3 max-w-[320px] text-[12.5px] leading-7 text-white/75">با حساب کاربری پلاک ۲، سفارش‌ها را پیگیری کنید، سبد خرید خود را حفظ کنید و از پیشنهادهای ویژه زودتر باخبر شوید.</p>
 
           <ul class="mt-6 grid gap-2.5 text-[12px] font-semibold text-white/85">
             <li class="flex items-center gap-2"><span class="grid h-6 w-6 place-items-center rounded-full bg-white/15"><UiIcon name="check" :size="13" :stroke="3" /></span> پیگیری لحظه‌ای وضعیت سفارش</li>
@@ -48,7 +48,7 @@ async function submit() {
         <div class="mb-4 flex items-center gap-2 lg:hidden">
           <SiteLogo size="sm" />
         </div>
-        <h1 class="text-[19px] font-black text-ui-ink sm:text-[22px]">{{ register ? 'ایجاد حساب کاربری' : 'ورود به حساب پارتلی' }}</h1>
+        <h1 class="text-[19px] font-black text-ui-ink sm:text-[22px]">{{ register ? 'ایجاد حساب کاربری' : 'ورود به حساب پلاک ۲' }}</h1>
         <p class="mt-1 text-[12px] font-semibold text-ui-muted">{{ register ? 'برای ثبت سفارش و پیگیری خرید، ثبت‌نام کنید.' : 'برای مدیریت خریدها و سفارش‌ها وارد شوید.' }}</p>
 
         <div class="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-ui-bg p-1">
@@ -87,7 +87,7 @@ async function submit() {
         </form>
 
         <p class="mt-3 text-center text-[11px] font-medium leading-6 text-ui-muted">
-          با ورود یا ثبت‌نام، <NuxtLink to="/returns" class="font-bold text-ui-teal-deep underline">قوانین و شرایط</NuxtLink> پارتلی را می‌پذیرم.
+          با ورود یا ثبت‌نام، <NuxtLink to="/returns" class="font-bold text-ui-teal-deep underline">قوانین و شرایط</NuxtLink> پلاک ۲ را می‌پذیرم.
         </p>
         <p class="mt-1 text-center text-[11px] font-medium text-ui-muted">
           <NuxtLink to="/support" class="font-bold text-ui-teal-deep hover:underline">نیاز به راهنمایی دارید؟</NuxtLink>

@@ -241,6 +241,105 @@
 }
 
 /* ------------------------------------------------------------------
+   Management console
+   A dedicated surface system for /admin, /vendor and /account. It is
+   flatter, denser and more structured than the storefront so that
+   operational data reads like a product, not a page of the shop.
+------------------------------------------------------------------ */
+@layer components {
+  .mg-card {
+    @apply rounded-[20px] border border-ui-line bg-ui-card;
+    box-shadow: 0 1px 2px rgba(18, 49, 47, .03);
+  }
+  .mg-card-head { @apply flex flex-wrap items-center justify-between gap-3 border-b border-ui-hair px-4 py-3.5 sm:px-5; }
+  .mg-card-title { @apply flex items-center gap-2 text-[13.5px] font-black text-ui-ink; }
+  .mg-card-sub { @apply mt-0.5 text-[11px] font-semibold text-ui-muted; }
+  .mg-card-body { @apply p-4 sm:p-5; }
+  .mg-card-foot { @apply border-t border-ui-hair px-4 py-2.5 sm:px-5; }
+
+  .mg-eyebrow { @apply text-[10px] font-extrabold tracking-[.1em] text-ui-subtle; }
+
+  .mg-page-head { @apply flex flex-wrap items-end justify-between gap-3; }
+  .mg-page-title { @apply text-[20px] font-black leading-tight text-ui-ink sm:text-[23px]; }
+  .mg-page-sub { @apply mt-1 max-w-[640px] text-[11.5px] font-semibold leading-6 text-ui-muted; }
+
+  .mg-toolbar { @apply flex flex-wrap items-center gap-2 border-b border-ui-hair px-3 py-3 sm:px-4; }
+  .mg-toolbar.is-secondary { @apply py-2.5; }
+  .mg-toolbar-search { @apply min-w-0 flex-1 sm:max-w-xs; }
+  .mg-result-count { @apply ms-auto text-[11px] font-bold text-ui-muted; }
+
+  /* Shared four-cell metric strip that opens every list screen. */
+  .mg-summary {
+    @apply grid gap-px overflow-hidden rounded-2xl border border-ui-line bg-ui-line;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 700px) { .mg-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .mg-summary-item { @apply relative flex flex-col gap-px bg-white px-3 py-2.5; }
+  .mg-summary-dot { @apply absolute end-3 top-3 h-1.5 w-1.5 rounded-full; }
+  .mg-summary-label { @apply text-[9.5px] font-bold text-ui-muted; }
+  .mg-summary-value { @apply overflow-hidden text-ellipsis whitespace-nowrap text-[14.5px] font-black text-ui-ink; }
+
+  .mg-list-head {
+    @apply hidden items-center gap-3 border-b border-ui-hair bg-ui-bg/70 px-4 py-2 text-[10px] font-extrabold text-ui-subtle lg:grid;
+    grid-template-columns: minmax(0, 1fr) 132px 116px 108px auto;
+  }
+  .mg-list-head.is-users { grid-template-columns: minmax(0, 1fr) 100px 130px auto; }
+  @media (max-width: 1100px) { .mg-list-head { display: none; } }
+
+  .mg-label { @apply mb-1.5 block text-[11.5px] font-extrabold text-ui-ink; }
+  .mg-input {
+    @apply block h-11 w-full rounded-xl border border-ui-line bg-white px-3 text-[12.5px] font-semibold text-ui-ink
+           outline-none transition-colors placeholder:font-normal placeholder:text-ui-muted
+           focus:border-ui-teal focus:bg-white disabled:bg-ui-hair disabled:text-ui-muted;
+  }
+  .mg-input-sm { @apply h-9 rounded-lg px-2.5 text-[12px]; }
+  .mg-hint { @apply mt-1 block text-[10.5px] font-semibold leading-5 text-ui-muted; }
+
+  .mg-kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-ui-line bg-ui-bg px-1
+           font-code text-[9.5px] font-bold text-ui-muted;
+  }
+
+  /* ---------- console buttons ---------- */
+  .mg-btn {
+    @apply inline-flex h-9 select-none items-center justify-center gap-1.5 rounded-[11px] border border-ui-line
+           bg-white px-3 text-[11.5px] font-extrabold text-ui-ink whitespace-nowrap
+           transition-[background-color,border-color,color,box-shadow,transform] duration-150;
+  }
+  .mg-btn:hover:not(:disabled) { @apply border-ui-teal text-ui-teal-deep; }
+  .mg-btn:active:not(:disabled) { transform: scale(.98); }
+  .mg-btn:disabled { @apply opacity-50; }
+  .mg-btn.is-solid { @apply border-transparent bg-ui-ink text-white; }
+  .mg-btn.is-solid:hover:not(:disabled) { @apply bg-ui-night text-white; }
+  .mg-btn.is-teal { @apply border-transparent bg-ui-teal text-white; }
+  .mg-btn.is-teal:hover:not(:disabled) { @apply bg-ui-teal-deep text-white; }
+  .mg-btn.is-approve { @apply border-transparent bg-ui-green-soft text-ui-green; }
+  .mg-btn.is-approve:hover:not(:disabled) { @apply bg-ui-green text-white; }
+  .mg-btn.is-reject { @apply border-transparent bg-ui-coral-soft text-ui-coral; }
+  .mg-btn.is-reject:hover:not(:disabled) { @apply bg-ui-coral text-white; }
+  .mg-btn.is-sm { @apply h-8 gap-1 rounded-[9px] px-2.5 text-[10.5px]; }
+  .mg-btn.is-block { @apply w-full; }
+
+  .mg-icon-btn {
+    @apply grid h-9 w-9 place-items-center rounded-[11px] border border-ui-line bg-white text-ui-muted
+           transition-colors duration-150;
+  }
+  .mg-icon-btn:hover:not(:disabled) { @apply border-ui-teal text-ui-teal-deep; }
+  .mg-icon-btn:disabled { @apply opacity-50; }
+  .mg-icon-btn.is-sm { @apply h-8 w-8 rounded-[9px]; }
+
+  .mg-link {
+    @apply inline-flex items-center gap-1 rounded-md text-[11px] font-extrabold text-ui-teal-deep transition-colors;
+  }
+  .mg-link:hover { @apply text-ui-orange-text; }
+
+  /* Console grids must never let a wide row stretch the page on small screens.
+     Implicit tracks collapse to a zero minimum and every cell may shrink. */
+  [data-console] .grid { grid-auto-columns: minmax(0, 1fr); }
+  [data-console] .grid > * { min-width: 0; }
+}
+
+/* ------------------------------------------------------------------
    Legacy aliases kept so dashboard screens and older markup keep
    working while they migrate to the new primitives.
 ------------------------------------------------------------------ */

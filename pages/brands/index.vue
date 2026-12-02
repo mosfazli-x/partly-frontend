@@ -186,8 +186,8 @@ watch(() => route.query, (params) => {
 onMounted(async () => { loadVehicle(); await loadVehicles(); await load(); mounted = true })
 
 useHead({
-  title: 'خرید قطعات خودرو | پارتلی',
-  meta: [{ name: 'description', content: 'فهرست قطعات و لوازم یدکی خودرو پارتلی با فیلتر برند خودرو، مدل، سال ساخت، دسته‌بندی و قیمت.' }],
+  title: 'خرید قطعات خودرو | پلاک ۲',
+  meta: [{ name: 'description', content: 'فهرست قطعات و لوازم یدکی خودرو پلاک ۲ با فیلتر برند خودرو، مدل، سال ساخت، دسته‌بندی و قیمت.' }],
 })
 </script>
 
@@ -296,7 +296,7 @@ useHead({
           <div v-else-if="!error" class="empty-state">
             <UiIcon name="package" :size="40" :stroke="1.3" class="text-ui-subtle" />
             <strong class="text-[14px] text-ui-ink">{{ activeFilters.length ? 'کالایی با این فیلترها پیدا نشد.' : 'هنوز کالایی در این فهرست ثبت نشده است.' }}</strong>
-            <p>{{ activeFilters.length ? 'فیلترها را تغییر دهید یا قطعه را با نام دیگری جستجو کنید.' : 'به‌زودی قطعات خودرو در پارتلی ارائه می‌شود.' }}</p>
+            <p>{{ activeFilters.length ? 'فیلترها را تغییر دهید یا قطعه را با نام دیگری جستجو کنید.' : 'به‌زودی قطعات خودرو در پلاک ۲ ارائه می‌شود.' }}</p>
             <button v-if="activeFilters.length" type="button" class="btn-soft btn-sm" @click="clearAll">نمایش همه کالاها</button>
           </div>
 

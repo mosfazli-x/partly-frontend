@@ -55,12 +55,12 @@ const facts = computed(() => {
     { label: 'دسته‌بندی', value: item.category?.name },
     item.packaging ? { label: 'بسته‌بندی', value: packagingLabel(item.packaging) } : null,
     item.quantityPerPackage ? { label: 'تعداد در بسته', value: `${Number(item.quantityPerPackage).toLocaleString('fa-IR')} عدد` } : null,
-    item.vendor?.shopName ? { label: 'فروشنده', value: item.vendor.shopName } : { label: 'فروشنده', value: 'فروشگاه پارتلی' },
+    item.vendor?.shopName ? { label: 'فروشنده', value: item.vendor.shopName } : { label: 'فروشنده', value: 'فروشگاه پلاک ۲' },
   ].filter(Boolean) as { label: string; value: string }[]
 })
 
 useHead(() => ({
-  title: product.value ? `${product.value.name} | پارتلی` : 'کالا | پارتلی',
+  title: product.value ? `${product.value.name} | پلاک ۲` : 'کالا | پلاک ۲',
   meta: product.value
     ? [{ name: 'description', content: String(product.value.description || product.value.name).slice(0, 160) }]
     : [],
@@ -218,7 +218,7 @@ useHead(() => ({
           <section class="rounded-[20px] border border-ui-line bg-white p-3.5" aria-label="خرید کالا">
             <div class="flex items-center gap-2.5 rounded-xl bg-ui-teal-wash px-3 py-2">
               <span class="grid h-8 w-8 place-items-center rounded-full bg-ui-teal text-white"><UiIcon name="shield" :size="16" /></span>
-              <span class="min-w-0 flex-1 text-[12px] font-extrabold text-ui-teal-deep">فروشنده: {{ product.vendor?.shopName || 'پارتلی' }}</span>
+              <span class="min-w-0 flex-1 text-[12px] font-extrabold text-ui-teal-deep">فروشنده: {{ product.vendor?.shopName || 'پلاک ۲' }}</span>
               <span class="shrink-0 text-[11px] font-bold text-ui-teal-deep">{{ inStock ? 'موجود در انبار' : 'ناموجود' }}</span>
             </div>
 

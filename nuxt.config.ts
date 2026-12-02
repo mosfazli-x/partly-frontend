@@ -14,7 +14,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'fa', dir: 'rtl' },
-      title: 'پارتلی — قطعه‌ای که دقیقاً می‌خورد',
+      title: 'پلاک ۲ — قطعه‌ای که دقیقاً می‌خورد',
       meta: [
         { name: 'description', content: 'فروشگاه تخصصی قطعات یدکی خودرو و موتورسیکلت با تطبیق دقیق خودرو.' },
         { name: 'theme-color', content: '#0B7A75' },

@@ -47,7 +47,7 @@ function goToPage(next: number) {
   load()
   window.scrollTo({ top: 320, behavior: 'smooth' })
 }
-useHead({ title: 'پیشنهادهای شگفت‌انگیز | پارتلی' })
+useHead({ title: 'پیشنهادهای شگفت‌انگیز | پلاک ۲' })
 </script>
 
 <template>
@@ -74,7 +74,7 @@ useHead({ title: 'پیشنهادهای شگفت‌انگیز | پارتلی' })
               تا پایان موجودی
             </span>
             <h1 class="mt-3 text-[26px] font-black leading-[1.45] sm:text-[34px] lg:text-[42px] lg:leading-[1.35]">
-              پیشنهادهای <span class="text-ui-amber">شگفت‌انگیز</span> پارتلی
+              پیشنهادهای <span class="text-ui-amber">شگفت‌انگیز</span> پلاک ۲
             </h1>
             <p class="mt-2 max-w-[520px] text-[12.5px] leading-7 text-white/70 sm:text-[13.5px]">
               قطعات پرفروش با تخفیف ویژه؛ موجودی محدود است و قیمت‌ها تا پایان امروز معتبر می‌مانند.

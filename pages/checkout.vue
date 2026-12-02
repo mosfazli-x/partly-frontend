@@ -26,7 +26,7 @@ async function submit() {
     await navigateTo(`/orders/${order.id}`)
   } catch (e) { error.value = message(e) } finally { busy.value = false }
 }
-useHead({ title: 'ثبت سفارش | پارتلی' })
+useHead({ title: 'ثبت سفارش | پلاک ۲' })
 </script>
 
 <template>

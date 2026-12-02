@@ -1,6 +1,9 @@
 <script setup lang="ts">
+const route = useRoute()
 const { restore, loadCart } = useMarketplace()
 useHead({ htmlAttrs: { lang: 'fa', dir: 'rtl' } })
+// The management console owns its own chrome, so the storefront shell steps aside.
+const management = computed(() => route.meta.layout === 'management')
 onMounted(async () => {
   loadCart()
   await restore()
@@ -13,13 +16,15 @@ onMounted(async () => {
       رفتن به محتوای اصلی
     </a>
 
-    <SiteHeader />
+    <SiteHeader v-if="!management" />
 
-    <main id="main-content" tabindex="-1" class="flex-1 pb-[68px] outline-none lg:pb-0">
-      <NuxtPage />
+    <main id="main-content" tabindex="-1" class="flex-1 outline-none" :class="{ 'pb-[68px] lg:pb-0': !management }">
+      <NuxtLayout>
+        <NuxtPage />
+      </NuxtLayout>
     </main>
 
-    <SiteFooter />
-    <MobileTabBar />
+    <SiteFooter v-if="!management" />
+    <MobileTabBar v-if="!management" />
   </div>
 </template>

@@ -17,7 +17,7 @@ const badges = [
           <SiteLogo tone="light" size="md" />
           <p class="mt-4 max-w-[330px] text-[12.5px] leading-7 text-ui-teal-soft/75">{{ SITE.description }}</p>
           <NuxtLink to="/support" class="mt-4 inline-flex items-center gap-1 text-[12.5px] font-extrabold text-white transition-colors hover:text-ui-amber">
-            درباره پارتلی و راهنمای خرید
+            درباره پلاک ۲ و راهنمای خرید
             <UiIcon name="chevron-start" :size="14" />
           </NuxtLink>
         </div>
@@ -69,8 +69,8 @@ const badges = [
           </li>
         </ul>
         <p class="text-[11px] leading-6 text-ui-teal-soft/60 lg:text-end">
-          استفاده غیرتجاری از محتوای پارتلی با ذکر منبع مجاز است. تمامی حقوق این وب‌سایت متعلق به فروشگاه اینترنتی پارتلی است.
-          <span class="block text-ui-teal-soft/45">© {{ year }} پارتلی</span>
+          استفاده غیرتجاری از محتوای پلاک ۲ با ذکر منبع مجاز است. تمامی حقوق این وب‌سایت متعلق به فروشگاه اینترنتی پلاک ۲ است.
+          <span class="block text-ui-teal-soft/45">© {{ year }} پلاک ۲</span>
         </p>
       </div>
     </div>

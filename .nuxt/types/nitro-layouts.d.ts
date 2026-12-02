@@ -1,4 +1,4 @@
-export type LayoutKey = string
+export type LayoutKey = "management"
 declare module 'nitropack' {
   interface NitroRouteConfig {
     appLayout?: LayoutKey | false

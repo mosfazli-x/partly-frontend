@@ -11,7 +11,7 @@ const faqs = [
   { q: 'چطور سفارش‌هایم را ببینم؟', a: 'از حساب کاربری، بخش سفارش‌ها، وضعیت و اقلام هر سفارش را مشاهده می‌کنید.' },
   { q: 'اگر قطعه با خودروی من سازگار نباشد چه کنم؟', a: 'پیش از نصب با پشتیبانی تماس بگیرید و از امکان بازگشت کالا استفاده کنید. کالای نصب‌شده قابل بازگشت نیست.' },
 ]
-useHead({ title: 'راهنمای خرید | پارتلی' })
+useHead({ title: 'راهنمای خرید | پلاک ۲' })
 </script>
 
 <template>
@@ -24,7 +24,7 @@ useHead({ title: 'راهنمای خرید | پارتلی' })
             <span>/</span>
             <span class="text-white">راهنمای خرید</span>
           </nav>
-          <h1 class="text-[22px] font-black sm:text-[28px]">چطور از پارتلی خرید کنم؟</h1>
+          <h1 class="text-[22px] font-black sm:text-[28px]">چطور از پلاک ۲ خرید کنم؟</h1>
           <p class="mt-2 max-w-[540px] text-[12.5px] leading-7 text-white/75">چهار قدم ساده تا سفارش قطعه سازگار با خودروی شما.</p>
         </div>
         <NuxtLink to="/brands" class="btn-white btn-md">شروع خرید</NuxtLink>
@@ -53,7 +53,7 @@ useHead({ title: 'راهنمای خرید | پارتلی' })
         </div>
 
         <aside class="panel p-4">
-          <h2 class="text-[13px] font-black text-ui-ink">درباره پارتلی</h2>
+          <h2 class="text-[13px] font-black text-ui-ink">درباره پلاک ۲</h2>
           <p class="mt-1.5 text-[11.5px] leading-6 text-ui-muted">{{ SITE.description }}</p>
           <ul class="mt-3 grid gap-1.5">
             <li v-for="point in TRUST_POINTS" :key="point.title" class="flex items-center gap-2 text-[11.5px] font-bold text-ui-ink">

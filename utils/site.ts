@@ -4,16 +4,17 @@
  * renders them hides itself while they stay empty.
  */
 export const SITE = {
-  name: 'پارتلی',
-  latin: 'PARTLY',
+  name: 'پلاک ۲',
+  latin: 'PELAK 2',
   tagline: 'قطعه‌ای که دقیقاً می‌خورد',
-  description: 'پارتلی، فروشگاه آنلاین لوازم یدکی خودرو؛ قطعه درست برای خودروی شما، با ضمانت اصالت و ارسال به سراسر کشور.',
-  phone: null as string | null,
+  description: 'پلاک ۲، فروشگاه آنلاین لوازم یدکی خودرو؛ قطعه درست برای خودروی شما، با ضمانت اصالت و ارسال به سراسر کشور.',
+  phone: '09100282422' as string | null,
   mobile: null as string | null,
   email: null as string | null,
-  address: null as string | null,
+  address: 'تهران، میدان انقلاب، خیابان وصال شیرازی، قبل از خیابان طالقانی، کوچه شفیعی (نبش)، پلاک ۲۶، واحد ۸' as string | null,
   workingHours: null as string | null,
   instagram: null as string | null,
+  coordinates: { lat: 35.704548, lng: 51.399133 },
 }
 
 export const ANNOUNCEMENTS = [
@@ -39,7 +40,7 @@ export const FOOTER_GUIDE = [
 export const FOOTER_SUPPORT = [
   { label: 'پیگیری سفارش', to: '/account' },
   { label: 'تماس با ما', to: '/contact' },
-  { label: 'درباره پارتلی', to: '/support#about' },
+  { label: 'درباره پلاک ۲', to: '/support#about' },
   { label: 'پیشنهادهای شگفت‌انگیز', to: '/deals' },
 ]
 

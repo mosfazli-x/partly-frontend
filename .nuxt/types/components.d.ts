@@ -36,6 +36,28 @@ interface _GlobalComponents {
   VehicleGarage: typeof import("../../components/VehicleGarage.vue")['default']
   VehiclePickerDialog: typeof import("../../components/VehiclePickerDialog.vue")['default']
   VehicleScene: typeof import("../../components/VehicleScene.client.vue")['default']
+  ManageAreaChart: typeof import("../../components/manage/AreaChart.vue")['default']
+  ManageCategories: typeof import("../../components/manage/Categories.vue")['default']
+  ManageCategoryDrawer: typeof import("../../components/manage/CategoryDrawer.vue")['default']
+  ManageDrawer: typeof import("../../components/manage/Drawer.vue")['default']
+  ManageEmptyState: typeof import("../../components/manage/EmptyState.vue")['default']
+  ManageNav: typeof import("../../components/manage/Nav.vue")['default']
+  ManageOrderCard: typeof import("../../components/manage/OrderCard.vue")['default']
+  ManageOrders: typeof import("../../components/manage/Orders.vue")['default']
+  ManageOverview: typeof import("../../components/manage/Overview.vue")['default']
+  ManageProductDrawer: typeof import("../../components/manage/ProductDrawer.vue")['default']
+  ManageProductRow: typeof import("../../components/manage/ProductRow.vue")['default']
+  ManageProducts: typeof import("../../components/manage/Products.vue")['default']
+  ManageProfile: typeof import("../../components/manage/Profile.vue")['default']
+  ManageSearchField: typeof import("../../components/manage/SearchField.vue")['default']
+  ManageSegmented: typeof import("../../components/manage/Segmented.vue")['default']
+  ManageSidebar: typeof import("../../components/manage/Sidebar.vue")['default']
+  ManageSparkline: typeof import("../../components/manage/Sparkline.vue")['default']
+  ManageStatCard: typeof import("../../components/manage/StatCard.vue")['default']
+  ManageStatusPill: typeof import("../../components/manage/StatusPill.vue")['default']
+  ManageUserDrawer: typeof import("../../components/manage/UserDrawer.vue")['default']
+  ManageUserRow: typeof import("../../components/manage/UserRow.vue")['default']
+  ManageUsers: typeof import("../../components/manage/Users.vue")['default']
   NuxtWelcome: typeof import("../../node_modules/nuxt/dist/app/components/welcome.vue")['default']
   NuxtLayout: typeof import("../../node_modules/nuxt/dist/app/components/nuxt-layout")['default']
   NuxtErrorBoundary: typeof import("../../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']
@@ -81,6 +103,28 @@ interface _GlobalComponents {
   LazyVehicleGarage: LazyComponent<typeof import("../../components/VehicleGarage.vue")['default']>
   LazyVehiclePickerDialog: LazyComponent<typeof import("../../components/VehiclePickerDialog.vue")['default']>
   LazyVehicleScene: LazyComponent<typeof import("../../components/VehicleScene.client.vue")['default']>
+  LazyManageAreaChart: LazyComponent<typeof import("../../components/manage/AreaChart.vue")['default']>
+  LazyManageCategories: LazyComponent<typeof import("../../components/manage/Categories.vue")['default']>
+  LazyManageCategoryDrawer: LazyComponent<typeof import("../../components/manage/CategoryDrawer.vue")['default']>
+  LazyManageDrawer: LazyComponent<typeof import("../../components/manage/Drawer.vue")['default']>
+  LazyManageEmptyState: LazyComponent<typeof import("../../components/manage/EmptyState.vue")['default']>
+  LazyManageNav: LazyComponent<typeof import("../../components/manage/Nav.vue")['default']>
+  LazyManageOrderCard: LazyComponent<typeof import("../../components/manage/OrderCard.vue")['default']>
+  LazyManageOrders: LazyComponent<typeof import("../../components/manage/Orders.vue")['default']>
+  LazyManageOverview: LazyComponent<typeof import("../../components/manage/Overview.vue")['default']>
+  LazyManageProductDrawer: LazyComponent<typeof import("../../components/manage/ProductDrawer.vue")['default']>
+  LazyManageProductRow: LazyComponent<typeof import("../../components/manage/ProductRow.vue")['default']>
+  LazyManageProducts: LazyComponent<typeof import("../../components/manage/Products.vue")['default']>
+  LazyManageProfile: LazyComponent<typeof import("../../components/manage/Profile.vue")['default']>
+  LazyManageSearchField: LazyComponent<typeof import("../../components/manage/SearchField.vue")['default']>
+  LazyManageSegmented: LazyComponent<typeof import("../../components/manage/Segmented.vue")['default']>
+  LazyManageSidebar: LazyComponent<typeof import("../../components/manage/Sidebar.vue")['default']>
+  LazyManageSparkline: LazyComponent<typeof import("../../components/manage/Sparkline.vue")['default']>
+  LazyManageStatCard: LazyComponent<typeof import("../../components/manage/StatCard.vue")['default']>
+  LazyManageStatusPill: LazyComponent<typeof import("../../components/manage/StatusPill.vue")['default']>
+  LazyManageUserDrawer: LazyComponent<typeof import("../../components/manage/UserDrawer.vue")['default']>
+  LazyManageUserRow: LazyComponent<typeof import("../../components/manage/UserRow.vue")['default']>
+  LazyManageUsers: LazyComponent<typeof import("../../components/manage/Users.vue")['default']>
   LazyNuxtWelcome: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/welcome.vue")['default']>
   LazyNuxtLayout: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/nuxt-layout")['default']>
   LazyNuxtErrorBoundary: LazyComponent<typeof import("../../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']>

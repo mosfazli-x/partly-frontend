@@ -4,6 +4,11 @@ declare global {
   const ANNOUNCEMENTS: typeof import('../../utils/site').ANNOUNCEMENTS
   const CAR_ROOT_MAX: typeof import('../../utils/categories').CAR_ROOT_MAX
   const CAR_ROOT_MIN: typeof import('../../utils/categories').CAR_ROOT_MIN
+  const CONSOLE_LABELS: typeof import('../../utils/console').CONSOLE_LABELS
+  const CONSOLE_ORDER_STAGES: typeof import('../../utils/console').CONSOLE_ORDER_STAGES
+  const CONSOLE_STATUS_ORDER: typeof import('../../utils/console').CONSOLE_STATUS_ORDER
+  const CONSOLE_TONE_CLASS: typeof import('../../utils/console').CONSOLE_TONE_CLASS
+  const CONSOLE_TONE_COLOR: typeof import('../../utils/console').CONSOLE_TONE_COLOR
   const FOOTER_GUIDE: typeof import('../../utils/site').FOOTER_GUIDE
   const FOOTER_SUPPORT: typeof import('../../utils/site').FOOTER_SUPPORT
   const HEADER_LINKS: typeof import('../../utils/site').HEADER_LINKS
@@ -33,6 +38,19 @@ declare global {
   const clearNuxtData: typeof import('../../node_modules/nuxt/dist/app/composables/asyncData').clearNuxtData
   const clearNuxtState: typeof import('../../node_modules/nuxt/dist/app/composables/state').clearNuxtState
   const computed: typeof import('vue').computed
+  const consoleCompact: typeof import('../../utils/console').consoleCompact
+  const consoleDate: typeof import('../../utils/console').consoleDate
+  const consoleDateTime: typeof import('../../utils/console').consoleDateTime
+  const consoleGreeting: typeof import('../../utils/console').consoleGreeting
+  const consoleLabel: typeof import('../../utils/console').consoleLabel
+  const consoleNumber: typeof import('../../utils/console').consoleNumber
+  const consolePercent: typeof import('../../utils/console').consolePercent
+  const consoleRange: typeof import('../../utils/console').consoleRange
+  const consoleRelativeTime: typeof import('../../utils/console').consoleRelativeTime
+  const consoleShortDate: typeof import('../../utils/console').consoleShortDate
+  const consoleStageIndex: typeof import('../../utils/console').consoleStageIndex
+  const consoleStatusTone: typeof import('../../utils/console').consoleStatusTone
+  const consoleTodayLabel: typeof import('../../utils/console').consoleTodayLabel
   const countCategoryTree: typeof import('../../utils/categories').countCategoryTree
   const createError: typeof import('../../node_modules/nuxt/dist/app/composables/error').createError
   const customRef: typeof import('vue').customRef
@@ -71,6 +89,7 @@ declare global {
   const getVehicleModelAsset: typeof import('../../utils/vehicleModels').getVehicleModelAsset
   const h: typeof import('vue').h
   const hasInjectionContext: typeof import('vue').hasInjectionContext
+  const initialsOf: typeof import('../../utils/console').initialsOf
   const inject: typeof import('vue').inject
   const injectHead: typeof import('../../node_modules/nuxt/dist/app/composables/head').injectHead
   const isBrandAvailable: typeof import('../../utils/carBrands').isBrandAvailable
@@ -127,13 +146,17 @@ declare global {
   const reloadNuxtApp: typeof import('../../node_modules/nuxt/dist/app/composables/chunk').reloadNuxtApp
   const requestIdleCallback: typeof import('../../node_modules/nuxt/dist/app/compat/idle-callback').requestIdleCallback
   const resolveComponent: typeof import('vue').resolveComponent
+  const seriesMomentum: typeof import('../../utils/console').seriesMomentum
+  const seriesValues: typeof import('../../utils/console').seriesValues
   const setInterval: typeof import('../../node_modules/nuxt/dist/app/compat/interval').setInterval
   const setPageLayout: typeof import('../../node_modules/nuxt/dist/app/composables/router').setPageLayout
   const setResponseStatus: typeof import('../../node_modules/nuxt/dist/app/composables/ssr').setResponseStatus
   const shallowReactive: typeof import('vue').shallowReactive
   const shallowReadonly: typeof import('vue').shallowReadonly
   const shallowRef: typeof import('vue').shallowRef
+  const shortOrderId: typeof import('../../utils/console').shortOrderId
   const showError: typeof import('../../node_modules/nuxt/dist/app/composables/error').showError
+  const stockTone: typeof import('../../utils/console').stockTone
   const toRaw: typeof import('vue').toRaw
   const toRef: typeof import('vue').toRef
   const toRefs: typeof import('vue').toRefs
@@ -259,6 +282,9 @@ declare global {
   export type { CategoryEquipmentType, CategoryNode } from '../../utils/categories'
   import('../../utils/categories')
   // @ts-ignore
+  export type { ConsoleTone } from '../../utils/console'
+  import('../../utils/console')
+  // @ts-ignore
   export type { VehicleModelAsset, ShowroomVehicle } from '../../utils/vehicleModels'
   import('../../utils/vehicleModels')
 }
@@ -269,6 +295,11 @@ declare module 'vue' {
     readonly ANNOUNCEMENTS: UnwrapRef<typeof import('../../utils/site')['ANNOUNCEMENTS']>
     readonly CAR_ROOT_MAX: UnwrapRef<typeof import('../../utils/categories')['CAR_ROOT_MAX']>
     readonly CAR_ROOT_MIN: UnwrapRef<typeof import('../../utils/categories')['CAR_ROOT_MIN']>
+    readonly CONSOLE_LABELS: UnwrapRef<typeof import('../../utils/console')['CONSOLE_LABELS']>
+    readonly CONSOLE_ORDER_STAGES: UnwrapRef<typeof import('../../utils/console')['CONSOLE_ORDER_STAGES']>
+    readonly CONSOLE_STATUS_ORDER: UnwrapRef<typeof import('../../utils/console')['CONSOLE_STATUS_ORDER']>
+    readonly CONSOLE_TONE_CLASS: UnwrapRef<typeof import('../../utils/console')['CONSOLE_TONE_CLASS']>
+    readonly CONSOLE_TONE_COLOR: UnwrapRef<typeof import('../../utils/console')['CONSOLE_TONE_COLOR']>
     readonly FOOTER_GUIDE: UnwrapRef<typeof import('../../utils/site')['FOOTER_GUIDE']>
     readonly FOOTER_SUPPORT: UnwrapRef<typeof import('../../utils/site')['FOOTER_SUPPORT']>
     readonly HEADER_LINKS: UnwrapRef<typeof import('../../utils/site')['HEADER_LINKS']>
@@ -298,6 +329,19 @@ declare module 'vue' {
     readonly clearNuxtData: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/asyncData')['clearNuxtData']>
     readonly clearNuxtState: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/state')['clearNuxtState']>
     readonly computed: UnwrapRef<typeof import('vue')['computed']>
+    readonly consoleCompact: UnwrapRef<typeof import('../../utils/console')['consoleCompact']>
+    readonly consoleDate: UnwrapRef<typeof import('../../utils/console')['consoleDate']>
+    readonly consoleDateTime: UnwrapRef<typeof import('../../utils/console')['consoleDateTime']>
+    readonly consoleGreeting: UnwrapRef<typeof import('../../utils/console')['consoleGreeting']>
+    readonly consoleLabel: UnwrapRef<typeof import('../../utils/console')['consoleLabel']>
+    readonly consoleNumber: UnwrapRef<typeof import('../../utils/console')['consoleNumber']>
+    readonly consolePercent: UnwrapRef<typeof import('../../utils/console')['consolePercent']>
+    readonly consoleRange: UnwrapRef<typeof import('../../utils/console')['consoleRange']>
+    readonly consoleRelativeTime: UnwrapRef<typeof import('../../utils/console')['consoleRelativeTime']>
+    readonly consoleShortDate: UnwrapRef<typeof import('../../utils/console')['consoleShortDate']>
+    readonly consoleStageIndex: UnwrapRef<typeof import('../../utils/console')['consoleStageIndex']>
+    readonly consoleStatusTone: UnwrapRef<typeof import('../../utils/console')['consoleStatusTone']>
+    readonly consoleTodayLabel: UnwrapRef<typeof import('../../utils/console')['consoleTodayLabel']>
     readonly countCategoryTree: UnwrapRef<typeof import('../../utils/categories')['countCategoryTree']>
     readonly createError: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/error')['createError']>
     readonly customRef: UnwrapRef<typeof import('vue')['customRef']>
@@ -336,6 +380,7 @@ declare module 'vue' {
     readonly getVehicleModelAsset: UnwrapRef<typeof import('../../utils/vehicleModels')['getVehicleModelAsset']>
     readonly h: UnwrapRef<typeof import('vue')['h']>
     readonly hasInjectionContext: UnwrapRef<typeof import('vue')['hasInjectionContext']>
+    readonly initialsOf: UnwrapRef<typeof import('../../utils/console')['initialsOf']>
     readonly inject: UnwrapRef<typeof import('vue')['inject']>
     readonly injectHead: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/head')['injectHead']>
     readonly isBrandAvailable: UnwrapRef<typeof import('../../utils/carBrands')['isBrandAvailable']>
@@ -392,13 +437,17 @@ declare module 'vue' {
     readonly reloadNuxtApp: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/chunk')['reloadNuxtApp']>
     readonly requestIdleCallback: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/compat/idle-callback')['requestIdleCallback']>
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
+    readonly seriesMomentum: UnwrapRef<typeof import('../../utils/console')['seriesMomentum']>
+    readonly seriesValues: UnwrapRef<typeof import('../../utils/console')['seriesValues']>
     readonly setInterval: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/compat/interval')['setInterval']>
     readonly setPageLayout: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/router')['setPageLayout']>
     readonly setResponseStatus: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/ssr')['setResponseStatus']>
     readonly shallowReactive: UnwrapRef<typeof import('vue')['shallowReactive']>
     readonly shallowReadonly: UnwrapRef<typeof import('vue')['shallowReadonly']>
     readonly shallowRef: UnwrapRef<typeof import('vue')['shallowRef']>
+    readonly shortOrderId: UnwrapRef<typeof import('../../utils/console')['shortOrderId']>
     readonly showError: UnwrapRef<typeof import('../../node_modules/nuxt/dist/app/composables/error')['showError']>
+    readonly stockTone: UnwrapRef<typeof import('../../utils/console')['stockTone']>
     readonly toRaw: UnwrapRef<typeof import('vue')['toRaw']>
     readonly toRef: UnwrapRef<typeof import('vue')['toRef']>
     readonly toRefs: UnwrapRef<typeof import('vue')['toRefs']>

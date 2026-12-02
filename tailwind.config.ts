@@ -9,7 +9,9 @@ export default <Partial<Config>>{
   content: [
     './components/**/*.{vue,js,ts}',
     './composables/**/*.{js,ts}',
+    './layouts/**/*.vue',
     './pages/**/*.vue',
+    './utils/**/*.{js,ts}',
     './app.vue',
     './error.vue',
   ],

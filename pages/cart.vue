@@ -15,7 +15,7 @@ function remove(id: string) {
   cart.value = cart.value.filter(item => item.id !== id)
   saveCart()
 }
-useHead({ title: 'سبد خرید | پارتلی' })
+useHead({ title: 'سبد خرید | پلاک ۲' })
 </script>
 
 <template>

@@ -66,7 +66,7 @@ function apply() {
 <template>
   <section class="garage" aria-labelledby="garage-title">
     <header class="garage-topline">
-      <div class="garage-brand" dir="ltr"><span class="garage-mark">P<span>/</span></span><span>PARTLY <b>GARAGE</b></span><span class="garage-version">V.01</span></div>
+      <div class="garage-brand" dir="ltr"><span class="garage-mark">P<span>/</span></span><span>PELAK 2 <b>GARAGE</b></span><span class="garage-version">V.01</span></div>
       <span class="garage-live"><i></i> گاراژ تعاملی <span dir="ltr">/ LIVE 3D</span></span>
     </header>
     <div class="garage-intro">

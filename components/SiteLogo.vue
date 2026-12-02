@@ -6,7 +6,7 @@ withDefaults(defineProps<{ tone?: 'ink' | 'light'; size?: 'sm' | 'md' | 'lg' }>(
   <NuxtLink
     to="/"
     class="flex shrink-0 flex-col items-center leading-none"
-    aria-label="پارتلی، فروشگاه قطعات یدکی خودرو"
+    aria-label="پلاک ۲، فروشگاه قطعات یدکی خودرو"
   >
     <span
       :class="[
@@ -14,7 +14,7 @@ withDefaults(defineProps<{ tone?: 'ink' | 'light'; size?: 'sm' | 'md' | 'lg' }>(
         size === 'lg' ? 'text-[28px]' : size === 'sm' ? 'text-[19px]' : 'text-[23px]',
         tone === 'light' ? 'text-white' : 'text-ui-teal',
       ]"
-    >پارتلی</span>
+    >پلاک ۲</span>
     <span
       :class="[
         'mt-[5px] font-black tracking-[.22em]',

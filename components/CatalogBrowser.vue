@@ -117,7 +117,7 @@ watch(() => route.query.q, q => { query.value = String(q || ''); load(true) })
   <section class="shell py-12" id="catalog">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="market-eyebrow">کاتالوگ پارتلی</p>
+        <p class="market-eyebrow">کاتالوگ پلاک ۲</p>
         <h2 class="market-title">{{ isMoto ? 'قطعه مناسب موتورسیکلت شما' : 'قطعه مناسب خودروی شما' }}</h2>
         <p class="text-sm text-slate-500">انتخاب {{ isMoto ? 'موتورسیکلت' : 'خودرو' }} اختیاری است؛ با انتخاب تیپ، فقط قطعات سازگار نمایش داده می‌شوند.</p>
       </div>

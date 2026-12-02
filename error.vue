@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const props = defineProps<{ error: any }>()
 const notFound = computed(() => props.error?.statusCode === 404)
-useHead({ title: () => `${notFound.value ? 'صفحه پیدا نشد' : 'خطایی رخ داد'} | پارتلی` })
+useHead({ title: () => `${notFound.value ? 'صفحه پیدا نشد' : 'خطایی رخ داد'} | پلاک ۲` })
 </script>
 
 <template>

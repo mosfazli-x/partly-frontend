@@ -126,7 +126,7 @@ watch(() => route.fullPath, () => {
                 <img :src="product.image" :alt="product.name" class="h-11 w-11 rounded-lg border border-ui-hair object-contain" loading="lazy">
                 <span class="min-w-0 flex-1">
                   <span class="block truncate text-[12.5px] font-bold text-ui-ink">{{ product.name }}</span>
-                  <span class="mt-0.5 block text-[11px] font-semibold text-ui-muted">{{ product.brand || 'پارتلی' }}</span>
+                  <span class="mt-0.5 block text-[11px] font-semibold text-ui-muted">{{ product.brand || 'پلاک ۲' }}</span>
                 </span>
                 <span class="shrink-0 text-[12px] font-black text-ui-ink">{{ formatTomanFull(product.price) }}<span class="ms-0.5 text-[10px] font-semibold text-ui-muted">تومان</span></span>
               </NuxtLink>
@@ -214,7 +214,7 @@ watch(() => route.fullPath, () => {
     <!-- mobile navigation sheet -->
     <UiModal :open="mobileMenuOpen" labelled-by="mobile-menu-title" @close="mobileMenuOpen = false">
       <div class="flex items-center justify-between border-b border-ui-hair px-5 py-4">
-        <h2 id="mobile-menu-title" class="text-[16px] font-black text-ui-ink">منوی پارتلی</h2>
+        <h2 id="mobile-menu-title" class="text-[16px] font-black text-ui-ink">منوی پلاک ۲</h2>
         <button type="button" class="btn-icon h-9 w-9" aria-label="بستن" @click="mobileMenuOpen = false"><UiIcon name="close" :size="18" /></button>
       </div>
       <nav class="max-h-[70dvh] overflow-y-auto px-5 py-4" aria-label="منوی موبایل">
