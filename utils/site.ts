@@ -5,7 +5,7 @@
  */
 export const SITE = {
   name: 'پلاک ۲',
-  latin: 'PELAK 2',
+  latin: 'PLUCK 2',
   tagline: 'قطعه‌ای که دقیقاً می‌خورد',
   description: 'پلاک ۲، فروشگاه آنلاین لوازم یدکی خودرو؛ قطعه درست برای خودروی شما، با ضمانت اصالت و ارسال به سراسر کشور.',
   phone: '09100282422' as string | null,

@@ -39,6 +39,7 @@ interface _GlobalComponents {
   ManageAreaChart: typeof import("../../components/manage/AreaChart.vue")['default']
   ManageCategories: typeof import("../../components/manage/Categories.vue")['default']
   ManageCategoryDrawer: typeof import("../../components/manage/CategoryDrawer.vue")['default']
+  ManageConfirmDialog: typeof import("../../components/manage/ConfirmDialog.vue")['default']
   ManageDrawer: typeof import("../../components/manage/Drawer.vue")['default']
   ManageEmptyState: typeof import("../../components/manage/EmptyState.vue")['default']
   ManageNav: typeof import("../../components/manage/Nav.vue")['default']
@@ -106,6 +107,7 @@ interface _GlobalComponents {
   LazyManageAreaChart: LazyComponent<typeof import("../../components/manage/AreaChart.vue")['default']>
   LazyManageCategories: LazyComponent<typeof import("../../components/manage/Categories.vue")['default']>
   LazyManageCategoryDrawer: LazyComponent<typeof import("../../components/manage/CategoryDrawer.vue")['default']>
+  LazyManageConfirmDialog: LazyComponent<typeof import("../../components/manage/ConfirmDialog.vue")['default']>
   LazyManageDrawer: LazyComponent<typeof import("../../components/manage/Drawer.vue")['default']>
   LazyManageEmptyState: LazyComponent<typeof import("../../components/manage/EmptyState.vue")['default']>
   LazyManageNav: LazyComponent<typeof import("../../components/manage/Nav.vue")['default']>

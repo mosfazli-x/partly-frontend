@@ -218,6 +218,24 @@ async function setUserStatus(account: any, status: string) {
   }
 }
 
+// Deletion removes the listing from the catalog. The API reports whether the
+// row was destroyed outright or archived because orders reference it.
+async function deleteProduct(product: any) {
+  saving.value = true
+  error.value = ''
+  try {
+    const result: any = await api(`${prefix.value}/products/${product.id}`, { method: 'DELETE' })
+    notice.value = result?.mode === 'archived'
+      ? `«${product.name}» از کاتالوگ حذف شد و برای حفظ سابقه سفارش‌ها آرشیو شد.`
+      : `«${product.name}» برای همیشه حذف شد.`
+    await load()
+  } catch (e) {
+    error.value = message(e)
+  } finally {
+    saving.value = false
+  }
+}
+
 async function advanceOrder(order: any, status: string) {
   saving.value = true
   error.value = ''
@@ -400,6 +418,7 @@ useHead({
             @create="openProduct()"
             @edit="openProduct($event)"
             @status="setProductStatus"
+            @delete="deleteProduct"
           />
 
           <ManageUsers

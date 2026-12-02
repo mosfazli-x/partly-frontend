@@ -317,6 +317,8 @@
   .mg-btn.is-approve:hover:not(:disabled) { @apply bg-ui-green text-white; }
   .mg-btn.is-reject { @apply border-transparent bg-ui-coral-soft text-ui-coral; }
   .mg-btn.is-reject:hover:not(:disabled) { @apply bg-ui-coral text-white; }
+  .mg-btn.is-danger-solid { @apply border-transparent bg-ui-coral text-white; }
+  .mg-btn.is-danger-solid:hover:not(:disabled) { @apply bg-[#b8363d] text-white; }
   .mg-btn.is-sm { @apply h-8 gap-1 rounded-[9px] px-2.5 text-[10.5px]; }
   .mg-btn.is-block { @apply w-full; }
 
@@ -327,6 +329,8 @@
   .mg-icon-btn:hover:not(:disabled) { @apply border-ui-teal text-ui-teal-deep; }
   .mg-icon-btn:disabled { @apply opacity-50; }
   .mg-icon-btn.is-sm { @apply h-8 w-8 rounded-[9px]; }
+  .mg-icon-btn.is-danger { @apply border-ui-coral/30 text-ui-coral; }
+  .mg-icon-btn.is-danger:hover:not(:disabled) { @apply border-ui-coral bg-ui-coral-soft text-ui-coral; }
 
   .mg-link {
     @apply inline-flex items-center gap-1 rounded-md text-[11px] font-extrabold text-ui-teal-deep transition-colors;

@@ -6,7 +6,7 @@ const props = defineProps<{
   categoryLabel?: string
   saving?: boolean
 }>()
-const emit = defineEmits<{ edit: [product: any]; status: [product: any, status: string] }>()
+const emit = defineEmits<{ edit: [product: any]; status: [product: any, status: string]; delete: [product: any] }>()
 const { money } = useMarketplace()
 
 const stock = computed(() => Number(props.product?.stock) || 0)
@@ -102,6 +102,16 @@ const hasDiscount = computed(() => Number(props.product?.compareAt) > Number(pro
       <NuxtLink :to="`/products/${product.slug}`" class="mg-icon-btn is-sm" target="_blank" aria-label="مشاهده در فروشگاه">
         <UiIcon name="external" :size="13" />
       </NuxtLink>
+      <button
+        type="button"
+        class="mg-icon-btn is-sm is-danger"
+        :disabled="saving"
+        title="حذف کالا"
+        aria-label="حذف کالا"
+        @click="emit('delete', product)"
+      >
+        <UiIcon name="trash" :size="13" />
+      </button>
     </div>
   </article>
 </template>

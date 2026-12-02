@@ -72,7 +72,7 @@ async function submit() {
           <label class="grid gap-1.5">
             <span class="label mb-0">رمز عبور</span>
             <span class="relative block">
-              <input v-model="form.password" :type="showPassword ? 'text' : 'password'" minlength="8" maxlength="128" required :autocomplete="register ? 'new-password' : 'current-password'" class="field pe-11 text-start" dir="ltr" placeholder="••••••••">
+              <input v-model="form.password" :type="showPassword ? 'text' : 'password'" minlength="8" maxlength="128" required :autocomplete="register ? 'new-password' : 'current-password'" class="field ps-11 text-start" dir="ltr" placeholder="••••••••">
               <button type="button" class="absolute inset-y-0 end-2 grid w-9 place-items-center text-ui-muted hover:text-ui-ink" :aria-label="showPassword ? 'پنهان کردن رمز' : 'نمایش رمز'" @click="showPassword = !showPassword">
                 <UiIcon :name="showPassword ? 'eye-off' : 'eye'" :size="16" />
               </button>

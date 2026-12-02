@@ -11,6 +11,7 @@ const emit = defineEmits<{
   create: []
   edit: [product: any]
   status: [product: any, status: string]
+  delete: [product: any]
 }>()
 
 const query = ref('')
@@ -18,6 +19,8 @@ const statusFilter = ref('ALL')
 const categoryFilter = ref('')
 const sort = ref('newest')
 const limit = ref(12)
+// Deleting is confirmed in a dialog that shows exactly which listing is affected.
+const deleteTarget = ref<any>(null)
 
 const countOf = (status: string) => props.items.filter(item => item.status === status).length
 const statusOptions = computed(() => [
@@ -75,6 +78,18 @@ function categoryLabelOf(product: any) {
   const node = findCategoryNode(props.categories, product?.categoryId, 'id')
   return node ? categoryPathLabel(node, ' › ') : ''
 }
+
+function requestDelete(product: any) {
+  deleteTarget.value = product
+}
+// The dialog stays open with a busy state until the list reloads without the
+// product, which also means a failed request leaves it open for a retry.
+function confirmDelete() {
+  if (!deleteTarget.value || props.saving) return
+  emit('delete', deleteTarget.value)
+}
+// A successful delete reloads the list, so a stale target is never left behind.
+watch(() => props.items, () => { if (deleteTarget.value && !props.items.some(item => item.id === deleteTarget.value.id)) deleteTarget.value = null })
 </script>
 
 <template>
@@ -160,6 +175,7 @@ function categoryLabelOf(product: any) {
           :category-label="categoryLabelOf(product)"
           @edit="emit('edit', $event)"
           @status="(item, status) => emit('status', item, status)"
+          @delete="requestDelete"
         />
         <div v-if="hasMore" class="mg-card-foot flex justify-center">
           <button type="button" class="mg-btn" @click="limit += 12">
@@ -169,5 +185,68 @@ function categoryLabelOf(product: any) {
         </div>
       </template>
     </div>
+
+    <ManageConfirmDialog
+      :open="!!deleteTarget"
+      :title="`حذف «${deleteTarget?.name || ''}»`"
+      :description="role === 'admin'
+        ? 'این کالا برای همیشه از کاتالوگ و صفحه مدیریت حذف می‌شود. اگر کالا در سفارشی ثبت شده باشد، به‌جای حذف کامل آرشیو می‌شود تا سابقه سفارش‌ها سالم بماند.'
+        : 'این کالا برای همیشه از فروشگاه شما حذف می‌شود. اگر کالا در سفارشی ثبت شده باشد، به‌جای حذف کامل آرشیو می‌شود تا سابقه سفارش‌ها سالم بماند.'"
+      confirm-label="حذف کالا"
+      :busy="saving"
+      @close="deleteTarget = null"
+      @confirm="confirmDelete"
+    >
+      <div v-if="deleteTarget" class="mg-delete-preview">
+        <span class="mg-delete-thumb">
+          <img v-if="deleteTarget.image" :src="deleteTarget.image" alt="" loading="lazy">
+          <UiIcon v-else name="package" :size="16" class="text-ui-subtle" />
+        </span>
+        <span class="min-w-0">
+          <span class="mg-delete-name">{{ deleteTarget.name }}</span>
+          <span class="mg-delete-meta" dir="ltr">{{ deleteTarget.sku }}</span>
+        </span>
+      </div>
+      <p class="mg-delete-warning">
+        <UiIcon name="alert-triangle" :size="13" />
+        این کار قابل بازگشت نیست.
+      </p>
+    </ManageConfirmDialog>
   </section>
 </template>
+
+<style scoped>
+.mg-delete-preview {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 11px;
+  padding: 8px 9px;
+  border: 1px solid rgb(var(--c-hair));
+  border-radius: 12px;
+  background: rgb(var(--c-bg));
+}
+.mg-delete-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--c-line));
+  border-radius: 9px;
+  background: #fff;
+}
+.mg-delete-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+.mg-delete-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 800; color: rgb(var(--c-ink)); }
+.mg-delete-meta { display: block; margin-top: 1px; font-size: 9.5px; font-weight: 600; color: rgb(var(--c-muted)); }
+.mg-delete-warning {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  color: rgb(var(--c-coral));
+  font-size: 10.5px;
+  font-weight: 800;
+}
+</style>

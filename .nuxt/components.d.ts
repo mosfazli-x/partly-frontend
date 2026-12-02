@@ -39,6 +39,7 @@ export const VehicleScene: typeof import("../components/VehicleScene.client.vue"
 export const ManageAreaChart: typeof import("../components/manage/AreaChart.vue")['default']
 export const ManageCategories: typeof import("../components/manage/Categories.vue")['default']
 export const ManageCategoryDrawer: typeof import("../components/manage/CategoryDrawer.vue")['default']
+export const ManageConfirmDialog: typeof import("../components/manage/ConfirmDialog.vue")['default']
 export const ManageDrawer: typeof import("../components/manage/Drawer.vue")['default']
 export const ManageEmptyState: typeof import("../components/manage/EmptyState.vue")['default']
 export const ManageNav: typeof import("../components/manage/Nav.vue")['default']
@@ -106,6 +107,7 @@ export const LazyVehicleScene: LazyComponent<typeof import("../components/Vehicl
 export const LazyManageAreaChart: LazyComponent<typeof import("../components/manage/AreaChart.vue")['default']>
 export const LazyManageCategories: LazyComponent<typeof import("../components/manage/Categories.vue")['default']>
 export const LazyManageCategoryDrawer: LazyComponent<typeof import("../components/manage/CategoryDrawer.vue")['default']>
+export const LazyManageConfirmDialog: LazyComponent<typeof import("../components/manage/ConfirmDialog.vue")['default']>
 export const LazyManageDrawer: LazyComponent<typeof import("../components/manage/Drawer.vue")['default']>
 export const LazyManageEmptyState: LazyComponent<typeof import("../components/manage/EmptyState.vue")['default']>
 export const LazyManageNav: LazyComponent<typeof import("../components/manage/Nav.vue")['default']>
